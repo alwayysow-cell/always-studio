@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AlwaysStudio — by alwayssow | Сайты, Telegram Mini Apps и боты</title>
-  <meta name="description" content="AlwaysStudio by alwayssow — создание сайтов, интернет-магазинов, Telegram Mini Apps и ботов под задачу. Чистый интерфейс и быстрый запуск." />
+  <title>AlwaysStudio — by alwayssow</title>
+  <meta name="description" content="AlwaysStudio by alwayssow — сайты, Telegram Mini Apps и боты. Визуал и логика, которые вырастают из идей, а не из шаблона." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060709;
+      --bg: #040406;
       --surface: #0b0c10;
-      --surface-hover: #11131a;
+      --surface-hover: #12141b;
+      --cream: #f4f1ea;
       --text: #f5f6f8;
-      --text-secondary: #9ca3af;
+      --text-secondary: #a1a1aa;
       --text-muted: #6b7280;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.18);
@@ -57,18 +58,18 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* Fixed Header */
+    /* Top Header — exact layout from screenshot */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 68px;
+      height: 74px;
       z-index: 40;
       display: flex;
       align-items: center;
@@ -77,7 +78,7 @@
     }
 
     .topbar.scrolled {
-      background: rgba(6, 7, 9, 0.78);
+      background: rgba(4, 4, 6, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom-color: var(--border);
@@ -85,34 +86,32 @@
 
     .topbar-inner {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .brand-link {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+      gap: 20px;
     }
 
     .brand-by {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-muted);
       letter-spacing: -0.01em;
+      color: rgba(245, 246, 248, 0.88);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .brand-by:hover {
+      color: #ffffff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
     }
 
     .top-nav {
@@ -126,7 +125,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text-secondary);
+      color: rgba(212, 212, 216, 0.78);
       transition: color 0.2s ease;
     }
 
@@ -135,35 +134,35 @@
     }
 
     .top-cta {
-      padding: 7px 16px;
+      padding: 9px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--cream);
+      color: #0b0c0e;
       font-size: 12px;
-      font-weight: 500;
-      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .top-cta:hover {
       background: #ffffff;
-      color: #060709;
-      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(255, 255, 255, 0.16);
     }
 
-    /* Valley Canvas Background */
-    #valley-canvas {
+    /* Fullscreen Valley Meadow Canvas */
+    #meadow-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 0;
       pointer-events: none;
-      will-change: opacity;
     }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
       position: relative;
       z-index: 2;
@@ -173,75 +172,52 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 84px 20px 140px;
+      padding: 80px 20px 64px;
     }
 
     .hero-box {
-      max-width: 820px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    .hero-byline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(11, 12, 16, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(245, 246, 248, 0.85);
-      margin-bottom: 18px;
-      opacity: 0;
-      transform: translateY(14px);
-      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-    }
-
-    .hero-byline-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ffffff;
-      opacity: 0.75;
-    }
-
     .hero-h1 {
-      font-size: clamp(44px, 9.4vw, 106px);
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(42px, 8.8vw, 112px);
       font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 0.96;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
       color: #ffffff;
-      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+      text-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.96),
+        0 4px 12px rgba(0, 0, 0, 0.92),
+        0 1px 2px rgba(0, 0, 0, 0.95);
       opacity: 0;
-      transform: translateY(20px);
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      transform: translateY(18px) scale(0.985);
+      animation: heroReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
 
     .hero-lead {
-      margin: 18px auto 0;
-      max-width: 530px;
-      font-size: clamp(13px, 1.65vw, 16px);
+      margin: 20px auto 0;
+      max-width: 480px;
+      font-size: clamp(13px, 1.55vw, 15px);
       font-weight: 400;
-      color: rgba(245, 246, 248, 0.88);
+      color: rgba(245, 246, 248, 0.92);
       line-height: 1.55;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+      text-shadow:
+        0 3px 16px rgba(0, 0, 0, 0.98),
+        0 1px 4px rgba(0, 0, 0, 0.95);
       opacity: 0;
-      transform: translateY(16px);
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+      transform: translateY(14px);
+      animation: heroReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
     }
 
     .hero-arrow {
       margin: 26px auto 0;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(6, 7, 9, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(10, 12, 16, 0.42);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: inline-flex;
@@ -249,25 +225,25 @@
       justify-content: center;
       color: #ffffff;
       opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards,
-                 gentleFloat 2.8s ease-in-out 1.25s infinite;
+      animation: heroReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards,
+                 arrowBob 2.8s ease-in-out 1.3s infinite;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .hero-arrow:hover {
-      background: #ffffff;
-      color: #060709;
-      border-color: #ffffff;
+      background: var(--cream);
+      color: #0b0c0e;
+      border-color: var(--cream);
     }
 
-    @keyframes heroFadeUp {
+    @keyframes heroReveal {
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    @keyframes gentleFloat {
+    @keyframes arrowBob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(5px); }
     }
@@ -276,20 +252,21 @@
     .page-section {
       position: relative;
       z-index: 2;
-      padding: 108px 0;
+      padding: 112px 0;
     }
 
     .big-heading {
+      font-family: 'Montserrat', 'Inter', sans-serif;
       text-align: center;
-      font-size: clamp(32px, 5.2vw, 58px);
+      font-size: clamp(30px, 5vw, 56px);
       font-weight: 800;
       letter-spacing: -0.035em;
       text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 54px;
       opacity: 0;
-      transform: translateY(28px);
-      filter: blur(6px);
+      transform: translateY(26px);
+      filter: blur(5px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
                   filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
@@ -303,7 +280,7 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(22px);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--delay, 0ms);
@@ -333,7 +310,7 @@
 
     .work-panel:hover {
       border-color: var(--border-strong);
-      background: rgba(17, 19, 26, 0.95);
+      background: rgba(18, 20, 27, 0.95);
       transform: translateY(-4px);
     }
 
@@ -353,7 +330,7 @@
       height: 74%;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.78);
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
@@ -459,7 +436,7 @@
     }
 
     .pricing-hint {
-      max-width: 300px;
+      max-width: 310px;
       font-size: 12px;
       color: var(--text-secondary);
       text-align: right;
@@ -579,7 +556,7 @@
     }
 
     .cta-title {
-      font-size: clamp(38px, 7.5vw, 84px);
+      font-size: clamp(36px, 7.2vw, 82px);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.02;
@@ -605,16 +582,16 @@
     .pill-btn-light {
       padding: 12px 22px;
       border-radius: 999px;
-      background: #ffffff;
-      color: #060709;
+      background: var(--cream);
+      color: #0b0c0e;
       font-size: 13px;
       font-weight: 600;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .pill-btn-light:hover {
+      background: #ffffff;
       transform: translateY(-2px);
-      opacity: 0.92;
     }
 
     .pill-btn-dark {
@@ -730,7 +707,7 @@
       text-align: center;
     }
 
-    /* Mobile Adaptation */
+    /* Responsive Mobile Layout */
     @media (max-width: 960px) {
       .works-row {
         grid-template-columns: 1fr;
@@ -748,13 +725,16 @@
     @media (max-width: 680px) {
       .container,
       .topbar-inner {
-        padding: 0 16px;
+        padding: 0 18px;
+      }
+      .topbar {
+        height: 62px;
       }
       .top-nav {
         display: none;
       }
       .hero {
-        padding: 76px 16px 180px;
+        padding: 72px 16px 96px;
       }
       .page-section {
         padding: 76px 0;
@@ -808,32 +788,27 @@
   </style>
 </head>
 <body>
-  <canvas id="valley-canvas"></canvas>
+  <canvas id="meadow-canvas"></canvas>
 
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand-wrap">
-        <span class="brand-link">AlwaysStudio</span>
-        <span class="brand-by">by alwayssow</span>
-      </a>
-      <nav class="top-nav">
-        <a href="#works">РАБОТЫ</a>
-        <a href="#pricing">ЦЕНЫ</a>
-        <a href="#process">КАК РАБОТАЮ</a>
-      </nav>
-      <button type="button" class="top-cta" data-preset="Обсудить проект">Написать</button>
+      <a href="#top" class="brand-by">by alwayssow</a>
+      <div class="topbar-right">
+        <nav class="top-nav">
+          <a href="#works">РАБОТЫ</a>
+          <a href="#pricing">ЦЕНЫ</a>
+          <a href="#process">КАК РАБОТАЮ</a>
+        </nav>
+        <button type="button" class="top-cta" data-preset="Обсудить проект">Написать</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-box">
-        <div class="hero-byline">
-          <span class="hero-byline-dot"></span>
-          <span>by alwayssow</span>
-        </div>
         <h1 class="hero-h1">AlwaysStudio</h1>
-        <p class="hero-lead">Сайты, Telegram Mini Apps и боты, которые собираю под задачу.<br />Чистый интерфейс, понятная логика и запуск без шаблонных рамок.</p>
+        <p class="hero-lead">Сайты, Telegram Mini Apps и боты, которые я создаю под задачу.<br />Вырастают из идей, а не из шаблона.</p>
         <a href="#works" class="hero-arrow" aria-label="Вниз к работам">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M8 13l-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -1141,31 +1116,35 @@
     });
 
     /* =========================================================================
-       LUSH NIGHT FLOWER VALLEY (Pre-rendered botanical sprites + hills + grass)
+       EXACT FLOWER VALLEY FROM SCREENSHOT
+       - Pitch-black starry sky above
+       - Sweeping hillside rising from left/center up toward top-right
+       - Dense starry carpet of tiny blossoms on the ridge -> large 5-petal
+         white / ice-blue / blush-pink flowers with dark green leaves in front
        ========================================================================= */
-    const canvas = document.getElementById('valley-canvas');
+    const canvas = document.getElementById('meadow-canvas');
     const ctx = canvas.getContext('2d');
 
     let w = 0;
     let h = 0;
     let lastWidth = 0;
     let isMobile = false;
-    let flowerSprites = [];
+    let blossomSprites = [];
+    let leafSprites = [];
     let flowers = [];
-    let grassBlades = [];
     let stars = [];
     const pointer = { x: -9999, y: -9999, active: false };
 
-    /* Create realistic botanical flower sprites offscreen for silky-smooth 60fps */
-    function createFlowerSprites() {
-      const configs = [
-        { petals: 8, petalLen: 26, petalWid: 8.5, inner: '#facc15', core: '#92400e', tint1: '#ffffff', tint2: '#e2e8f0' },
-        { petals: 6, petalLen: 25, petalWid: 12,  inner: '#fde047', core: '#a16207', tint1: '#ffffff', tint2: '#e0e7ff' },
-        { petals: 10, petalLen: 26, petalWid: 7,  inner: '#fbbf24', core: '#78350f', tint1: '#f8fafc', tint2: '#cbd5e1' },
-        { petals: 5, petalLen: 25, petalWid: 14,  inner: '#fef08a', core: '#854d0e', tint1: '#ffffff', tint2: '#f3e8ff' }
+    /* Pre-render 5-petal rounded pastel/white blossoms matching the screenshot */
+    function buildSprites() {
+      const palettes = [
+        { outer: '#ffffff', inner: '#e5e7eb', core: '#cbd5e1' }, // Crisp pure white
+        { outer: '#f8fafc', inner: '#dbeafe', core: '#bfdbfe' }, // Soft ice-blue tint
+        { outer: '#fff1f2', inner: '#fce7f3', core: '#f9a8d4' }, // Soft blush pink tint
+        { outer: '#f3f4f6', inner: '#e2e8f0', core: '#94a3b8' }  // Pearl white-grey
       ];
 
-      return configs.map((cfg) => {
+      blossomSprites = palettes.map((pal) => {
         const size = 96;
         const c = document.createElement('canvas');
         c.width = size;
@@ -1176,75 +1155,73 @@
 
         g.save();
         g.translate(cx, cy);
-        // Subtle 3D meadow tilt
-        g.scale(1, 0.78);
 
-        for (let i = 0; i < cfg.petals; i++) {
+        // 5 rounded overlapping petals (exact silhouette from screenshot)
+        for (let i = 0; i < 5; i++) {
           g.save();
-          g.rotate((Math.PI * 2 * i) / cfg.petals);
+          g.rotate((Math.PI * 2 * i) / 5);
 
-          const grad = g.createLinearGradient(0, 2, 0, cfg.petalLen);
-          grad.addColorStop(0, cfg.tint2);
-          grad.addColorStop(0.45, cfg.tint1);
-          grad.addColorStop(1, '#ffffff');
+          const grad = g.createRadialGradient(0, 12, 2, 0, 18, 22);
+          grad.addColorStop(0, pal.core);
+          grad.addColorStop(0.45, pal.inner);
+          grad.addColorStop(1, pal.outer);
 
           g.fillStyle = grad;
-          g.shadowColor = 'rgba(0, 0, 0, 0.45)';
-          g.shadowBlur = 4;
+          g.shadowColor = 'rgba(0, 0, 0, 0.55)';
+          g.shadowBlur = 5;
           g.shadowOffsetY = 2;
 
           g.beginPath();
-          g.moveTo(0, 1);
-          g.bezierCurveTo(-cfg.petalWid, cfg.petalLen * 0.35, -cfg.petalWid * 0.78, cfg.petalLen * 0.92, 0, cfg.petalLen);
-          g.bezierCurveTo(cfg.petalWid * 0.78, cfg.petalLen * 0.92, cfg.petalWid, cfg.petalLen * 0.35, 0, 1);
+          g.moveTo(0, 2);
+          g.bezierCurveTo(-11, 7, -12, 27, 0, 30);
+          g.bezierCurveTo(12, 27, 11, 7, 0, 2);
           g.fill();
-
-          // Delicate petal vein
-          g.shadowColor = 'transparent';
-          g.strokeStyle = 'rgba(148, 163, 184, 0.28)';
-          g.lineWidth = 0.8;
-          g.beginPath();
-          g.moveTo(0, 4);
-          g.lineTo(0, cfg.petalLen * 0.75);
-          g.stroke();
-
           g.restore();
         }
 
-        // Warm golden center disc + stamen dots
-        const coreGrad = g.createRadialGradient(-1.5, -1.5, 1, 0, 0, 7.5);
-        coreGrad.addColorStop(0, cfg.inner);
-        coreGrad.addColorStop(0.75, '#d97706');
-        coreGrad.addColorStop(1, cfg.core);
-        g.fillStyle = coreGrad;
+        // Subtle soft center indentation
+        g.fillStyle = pal.core;
         g.beginPath();
-        g.arc(0, 0, 7.2, 0, Math.PI * 2);
+        g.arc(0, 0, 4.2, 0, Math.PI * 2);
         g.fill();
-
-        g.fillStyle = 'rgba(254, 249, 195, 0.85)';
-        for (let d = 0; d < 7; d++) {
-          const a = (Math.PI * 2 * d) / 7;
-          g.beginPath();
-          g.arc(Math.cos(a) * 3.8, Math.sin(a) * 3.8, 1, 0, Math.PI * 2);
-          g.fill();
-        }
 
         g.restore();
         return c;
       });
+
+      // Dark forest-green foliage leaves underneath foreground blossoms
+      leafSprites = ['#10261b', '#173324'].map((fill) => {
+        const size = 72;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        g.translate(size / 2, size / 2);
+        g.fillStyle = fill;
+
+        for (let i = 0; i < 3; i++) {
+          g.save();
+          g.rotate(-0.6 + i * 0.65);
+          g.beginPath();
+          g.ellipse(14, 0, 15, 5.5, 0, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        return c;
+      });
     }
 
-    /* Valley contour: dips in the middle (valley floor), rises on left & right sides */
-    function getValleyHorizonY(nx, baseH) {
-      const centered = (nx - 0.5) * 2; // -1 to 1
-      const valleyDip = Math.exp(-Math.pow(centered * 1.4, 2)) * (baseH * 0.06);
-      const sideHills = Math.pow(Math.abs(centered), 1.65) * (baseH * 0.09);
-      return baseH * 0.54 + valleyDip - sideHills;
+    /* Exact diagonal valley hillside curve from screenshot:
+       Left side ~50%, dips slightly in center ~54%, sweeps up to ~27% on right */
+    function getHillHorizonY(nx, baseH) {
+      const dip = Math.exp(-Math.pow((nx - 0.36) * 2.4, 2)) * (baseH * 0.055);
+      const rightRise = Math.pow(Math.max(0, (nx - 0.35) / 0.65), 1.55) * (baseH * 0.25);
+      return baseH * 0.50 + dip - rightRise;
     }
 
-    function buildValley(force) {
+    function initMeadow(force) {
       const newW = window.innerWidth;
-      // Ignore iOS Safari URL bar height-only resize so flowers NEVER jump on scroll!
+      // Prevent iOS Safari address bar height changes from resetting the meadow on scroll
       if (!force && newW === lastWidth) return;
 
       lastWidth = newW;
@@ -1257,72 +1234,96 @@
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      if (!flowerSprites.length) {
-        flowerSprites = createFlowerSprites();
+      if (!blossomSprites.length) {
+        buildSprites();
       }
 
-      // Subtle night sky stars above the valley
-      const starCount = isMobile ? 45 : 95;
-      stars = Array.from({ length: starCount }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * (h * 0.5),
-        r: Math.random() * 1.05 + 0.3,
-        a: Math.random() * 0.35 + 0.1
-      }));
-
-      // Grass blades across the valley floor
-      const grassCount = isMobile ? 160 : 380;
-      grassBlades = Array.from({ length: grassCount }, () => {
-        const t = Math.pow(Math.random(), 1.25); // 0 = far horizon, 1 = foreground
+      // Faint starry night sky above the hillside
+      const starCount = isMobile ? 55 : 130;
+      stars = Array.from({ length: starCount }, () => {
         const x = Math.random() * w;
-        const horizon = getValleyHorizonY(x / Math.max(1, w), h);
-        const y = horizon + t * (h * 0.52);
+        const maxY = getHillHorizonY(x / Math.max(1, w), h) - 8;
         return {
           x,
-          y,
-          t,
-          len: (8 + t * 24) * (isMobile ? 0.85 : 1),
-          lean: (Math.random() - 0.5) * 10,
-          phase: Math.random() * Math.PI * 2,
-          shade: Math.random() > 0.5 ? '#12221a' : '#182c21'
+          y: Math.max(4, Math.random() * Math.max(20, maxY)),
+          r: Math.random() * 1.1 + 0.3,
+          a: Math.random() * 0.42 + 0.12
         };
       });
 
-      // Flowers distributed in valley perspective (tiny dense carpet in distance -> large detailed in front)
-      const flowerCount = isMobile ? 135 : 290;
-      flowers = Array.from({ length: flowerCount }, (_, idx) => {
-        const t = Math.pow((idx + Math.random() * 0.45) / flowerCount, 1.45);
-        const x = Math.random() * w;
-        const horizon = getValleyHorizonY(x / Math.max(1, w), h);
-        const y = horizon + t * (h * 0.52);
+      flowers = [];
 
-        const scale = isMobile
-          ? 0.11 + Math.pow(t, 1.2) * 0.34
-          : 0.12 + Math.pow(t, 1.2) * 0.48;
+      // 1. Dense distant starry flower carpet along the hillside ridge (hundreds of tiny blossoms)
+      const distantCount = isMobile ? 260 : 620;
+      for (let i = 0; i < distantCount; i++) {
+        // Bias slightly toward the rising right slope just like in the screenshot
+        const nx = Math.pow(Math.random(), 0.88);
+        const x = nx * w;
+        const horizon = getHillHorizonY(nx, h);
+        const depth = Math.pow(Math.random(), 1.8) * 0.32; // 0 .. 0.32
+        const y = horizon + depth * (h * 0.78);
 
-        return {
+        flowers.push({
           homeX: x,
           homeY: y,
           ox: 0,
           oy: 0,
-          t,
-          scale,
-          spriteIdx: idx % flowerSprites.length,
-          rot: (Math.random() - 0.5) * 0.5,
-          phase: x * 0.008 + Math.random() * 1.2,
-          stemH: (6 + t * 26) * (isMobile ? 0.8 : 1),
-          hasLeaf: t > 0.25 && idx % 2 === 0,
-          leafDir: idx % 4 === 0 ? 1 : -1,
-          alpha: 0.32 + t * 0.68
-        };
-      });
+          depth,
+          isDot: true,
+          radius: (0.85 + depth * 4.5) * (isMobile ? 0.85 : 1),
+          color: i % 5 === 0 ? '#dbeafe' : (i % 7 === 0 ? '#fce7f3' : '#ffffff'),
+          alpha: 0.35 + depth * 1.7,
+          phase: x * 0.006 + Math.random() * 2
+        });
+      }
 
-      flowers.sort((a, b) => a.t - b.t);
+      // 2. Midground & Foreground distinct 5-petal flowers (with natural clusters of 2-3)
+      const clusterCount = isMobile ? 52 : 115;
+      for (let c = 0; c < clusterCount; c++) {
+        const t = Math.pow((c + Math.random() * 0.4) / clusterCount, 1.35); // 0 .. 1
+        const depth = 0.22 + t * 0.78;
+        const nx = Math.random();
+        const cx = nx * w;
+        const horizon = getHillHorizonY(nx, h);
+        const cy = horizon + depth * (h * 0.74);
+
+        const groupSize = t > 0.35 && Math.random() > 0.45 ? (Math.random() > 0.5 ? 3 : 2) : 1;
+
+        for (let m = 0; m < groupSize; m++) {
+          const spread = (12 + t * 26) * (isMobile ? 0.72 : 1);
+          const ox = m === 0 ? 0 : (Math.random() - 0.5) * spread * 2;
+          const oy = m === 0 ? 0 : (Math.random() - 0.5) * spread * 1.3;
+
+          const scale = isMobile
+            ? 0.14 + Math.pow(t, 1.15) * 0.34
+            : 0.15 + Math.pow(t, 1.15) * 0.48;
+
+          flowers.push({
+            homeX: cx + ox,
+            homeY: cy + oy,
+            ox: 0,
+            oy: 0,
+            depth,
+            isDot: false,
+            scale,
+            squashY: 0.72 + Math.random() * 0.24,
+            rot: Math.random() * Math.PI * 2,
+            spriteIdx: (c + m) % blossomSprites.length,
+            hasLeaf: t > 0.3 && m === 0,
+            leafIdx: c % leafSprites.length,
+            leafRot: Math.random() * Math.PI * 2,
+            alpha: 0.65 + t * 0.35,
+            phase: (cx + ox) * 0.005 + Math.random() * 1.5
+          });
+        }
+      }
+
+      flowers.sort((a, b) => a.depth - b.depth);
     }
 
-    window.addEventListener('resize', () => buildValley(false));
+    window.addEventListener('resize', () => initMeadow(false));
     window.addEventListener('orientationchange', () => {
-      setTimeout(() => buildValley(true), 150);
+      setTimeout(() => initMeadow(true), 160);
     });
 
     window.addEventListener('mousemove', (e) => {
@@ -1335,52 +1336,19 @@
       pointer.active = false;
     });
 
-    function drawValleyTerrain(scrollShift, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Far valley hill silhouette
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 24) {
-        const hy = getValleyHorizonY(x / Math.max(1, w), h) - scrollShift * 0.32;
-        ctx.lineTo(x, hy);
-      }
-      ctx.lineTo(w, h);
-      ctx.closePath();
-
-      const hillGrad = ctx.createLinearGradient(0, h * 0.45 - scrollShift * 0.32, 0, h);
-      hillGrad.addColorStop(0, '#0a100d');
-      hillGrad.addColorStop(0.35, '#080c0a');
-      hillGrad.addColorStop(1, '#050706');
-      ctx.fillStyle = hillGrad;
-      ctx.fill();
-
-      // Soft misty horizon rim along the valley floor
-      const mistY = h * 0.56 - scrollShift * 0.32;
-      const mistGrad = ctx.createRadialGradient(w * 0.5, mistY, 10, w * 0.5, mistY, Math.max(w, h) * 0.55);
-      mistGrad.addColorStop(0, 'rgba(190, 215, 205, 0.08)');
-      mistGrad.addColorStop(0.55, 'rgba(120, 145, 138, 0.025)');
-      mistGrad.addColorStop(1, 'rgba(6, 7, 9, 0)');
-      ctx.fillStyle = mistGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.restore();
-    }
-
     let time = 0;
-    function animate() {
-      time += 0.015;
+    function render() {
+      time += 0.012;
       ctx.clearRect(0, 0, w, h);
 
       const scrollY = window.scrollY;
       const sceneAlpha = Math.max(0, 1 - scrollY / (h * 0.85));
 
       if (sceneAlpha > 0.01) {
-        // Stars
+        // 1. Night sky stars
         ctx.save();
         for (const s of stars) {
-          const sy = s.y - scrollY * 0.15;
+          const sy = s.y - scrollY * 0.12;
           if (sy < -10 || sy > h) continue;
           ctx.globalAlpha = sceneAlpha * s.a;
           ctx.fillStyle = '#ffffff';
@@ -1390,90 +1358,81 @@
         }
         ctx.restore();
 
-        // Valley hills & mist
-        drawValleyTerrain(scrollY, sceneAlpha);
-
-        // Swaying grass blades
+        // 2. Dark hillside silhouette under the flowers
         ctx.save();
-        ctx.globalAlpha = sceneAlpha * 0.85;
-        for (const g of grassBlades) {
-          const sy = g.y - scrollY * (0.32 + g.t * 0.38);
-          if (sy < -30 || sy > h + 30) continue;
-          const wind = Math.sin(time + g.phase) * (2 + g.t * 5);
-          ctx.strokeStyle = g.shade;
-          ctx.lineWidth = 1 + g.t * 1.1;
-          ctx.beginPath();
-          ctx.moveTo(g.x, sy);
-          ctx.quadraticCurveTo(g.x + g.lean * 0.4, sy - g.len * 0.55, g.x + g.lean + wind, sy - g.len);
-          ctx.stroke();
+        ctx.globalAlpha = sceneAlpha;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w + 24; x += 24) {
+          const hy = getHillHorizonY(x / Math.max(1, w), h) - scrollY * 0.3;
+          ctx.lineTo(x, hy);
         }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        const hillGrad = ctx.createLinearGradient(0, h * 0.25 - scrollY * 0.3, 0, h);
+        hillGrad.addColorStop(0, '#09110c');
+        hillGrad.addColorStop(0.45, '#070c09');
+        hillGrad.addColorStop(1, '#040605');
+        ctx.fillStyle = hillGrad;
+        ctx.fill();
         ctx.restore();
 
-        // Botanical flowers with stems & leaves
+        // 3. Flowers & foliage
         for (const f of flowers) {
-          const lift = scrollY * (0.32 + f.t * 0.42);
-          const baseSy = f.homeY - lift;
-          if (baseSy < -60 || baseSy > h + 70) continue;
+          const lift = scrollY * (0.3 + f.depth * 0.45);
+          const sy = f.homeY - lift;
+          if (sy < -50 || sy > h + 60) continue;
 
-          const windX = Math.sin(time + f.phase) * (1.2 + f.t * 4.5);
-          const windY = Math.cos(time * 0.85 + f.phase) * (0.5 + f.t * 1.6);
+          const breezeX = Math.sin(time + f.phase) * (0.8 + f.depth * 3.8);
+          const breezeY = Math.cos(time * 0.8 + f.phase) * (0.3 + f.depth * 1.4);
 
-          let targetOx = windX;
-          let targetOy = windY;
+          let targetOx = breezeX;
+          let targetOy = breezeY;
 
-          if (!isMobile && pointer.active) {
+          if (!isMobile && pointer.active && !f.isDot) {
             const dx = (f.homeX + f.ox) - pointer.x;
-            const dy = (baseSy + f.oy) - pointer.y;
+            const dy = (sy + f.oy) - pointer.y;
             const dist = Math.hypot(dx, dy);
-            const rad = 95 + f.t * 40;
-            if (dist < rad && dist > 0.5) {
-              const force = (1 - dist / rad) * (1.4 + f.t * 1.4);
-              targetOx += (dx / dist) * force * 11;
-              targetOy += (dy / dist) * force * 7;
+            const radius = 95 + f.depth * 40;
+            if (dist < radius && dist > 0.5) {
+              const push = (1 - dist / radius) * (1.2 + f.depth * 1.3);
+              targetOx += (dx / dist) * push * 10;
+              targetOy += (dy / dist) * push * 7;
             }
           }
 
-          f.ox += (targetOx - f.ox) * 0.07;
-          f.oy += (targetOy - f.oy) * 0.07;
+          f.ox += (targetOx - f.ox) * 0.06;
+          f.oy += (targetOy - f.oy) * 0.06;
 
           const fx = f.homeX + f.ox;
-          const fy = baseSy + f.oy;
+          const fy = sy + f.oy;
 
           ctx.save();
-          ctx.globalAlpha = sceneAlpha * f.alpha;
+          ctx.globalAlpha = Math.min(1, sceneAlpha * f.alpha);
 
-          // Stem anchored to valley ground
-          ctx.strokeStyle = '#1b3326';
-          ctx.lineWidth = Math.max(0.8, f.scale * 3.4);
-          ctx.beginPath();
-          ctx.moveTo(f.homeX, baseSy + f.stemH);
-          ctx.quadraticCurveTo(f.homeX + f.ox * 0.35, baseSy + f.stemH * 0.45, fx, fy);
-          ctx.stroke();
-
-          // Small botanical leaf on stem
-          if (f.hasLeaf) {
-            const lx = f.homeX + f.ox * 0.45;
-            const ly = baseSy + f.stemH * 0.52;
-            ctx.fillStyle = '#213d2e';
+          if (f.isDot) {
+            ctx.fillStyle = f.color;
             ctx.beginPath();
-            ctx.ellipse(
-              lx + f.leafDir * (5 * f.scale * 2.2),
-              ly,
-              6.5 * f.scale * 2.2,
-              2.4 * f.scale * 2.2,
-              f.leafDir * 0.42,
-              0,
-              Math.PI * 2
-            );
+            ctx.arc(fx, fy, f.radius, 0, Math.PI * 2);
             ctx.fill();
-          }
+          } else {
+            if (f.hasLeaf) {
+              const leaf = leafSprites[f.leafIdx];
+              const lSize = leaf.width * f.scale * 1.15;
+              ctx.save();
+              ctx.translate(fx, fy + 4 * f.scale);
+              ctx.rotate(f.leafRot);
+              ctx.drawImage(leaf, -lSize / 2, -lSize / 2, lSize, lSize);
+              ctx.restore();
+            }
 
-          // Pre-rendered flower head
-          const sprite = flowerSprites[f.spriteIdx];
-          const drawSize = sprite.width * f.scale;
-          ctx.translate(fx, fy);
-          ctx.rotate(f.rot + f.ox * 0.015);
-          ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+            const sprite = blossomSprites[f.spriteIdx];
+            const drawSize = sprite.width * f.scale;
+            ctx.translate(fx, fy);
+            ctx.rotate(f.rot + f.ox * 0.012);
+            ctx.scale(1, f.squashY);
+            ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          }
 
           ctx.restore();
         }
@@ -1482,7 +1441,7 @@
       requestAnimationFrame(animate);
     }
 
-    buildValley(true);
+    initMeadow(true);
     animate();
   </script>
 </body>
