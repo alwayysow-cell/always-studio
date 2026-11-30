@@ -11,13 +11,13 @@
   <style>
     :root {
       --bg: #070709;
-      --surface: #0c0d10;
-      --surface-hover: #12141a;
+      --card-bg: #0c0d10;
+      --card-bg-hover: #111318;
       --text: #f3f4f6;
-      --text-dim: #9ca3af;
+      --text-secondary: #9ca3af;
       --text-muted: #6b7280;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.18);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
     }
 
     * {
@@ -37,7 +37,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -62,28 +62,28 @@
       padding: 0 24px;
     }
 
-    /* Header */
-    .site-header {
+    /* Top Header */
+    .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 70px;
+      height: 68px;
       z-index: 40;
       display: flex;
       align-items: center;
-      transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
       border-bottom: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
     }
 
-    .site-header.scrolled {
-      background: rgba(7, 7, 9, 0.76);
+    .topbar.scrolled {
+      background: rgba(7, 7, 9, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom-color: var(--line);
+      border-bottom-color: var(--border);
     }
 
-    .header-inner {
+    .topbar-inner {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
@@ -94,53 +94,53 @@
       gap: 16px;
     }
 
-    .brand {
-      font-size: 14px;
+    .brand-link {
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #ffffff;
       white-space: nowrap;
     }
 
-    .nav {
+    .top-nav {
       display: flex;
       align-items: center;
       gap: 28px;
     }
 
-    .nav a {
+    .top-nav a {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       transition: color 0.2s ease;
     }
 
-    .nav a:hover {
-      color: #fff;
+    .top-nav a:hover {
+      color: #ffffff;
     }
 
-    .header-btn {
-      padding: 8px 16px;
+    .top-cta {
+      padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.03);
       font-size: 12px;
       font-weight: 500;
-      color: #fff;
+      color: #ffffff;
       white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .header-btn:hover {
-      background: #fff;
+    .top-cta:hover {
+      background: #ffffff;
       color: #070709;
-      border-color: #fff;
+      border-color: #ffffff;
     }
 
-    /* Fixed full-screen flower field canvas */
-    #flowers-canvas {
+    /* Fullscreen flower meadow canvas */
+    #meadow-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
@@ -158,109 +158,108 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 96px 20px 56px;
+      padding: 88px 20px 48px;
     }
 
-    .hero-inner {
+    .hero-box {
       max-width: 780px;
       margin: 0 auto;
     }
 
-    .hero-title {
-      font-size: clamp(44px, 9.5vw, 104px);
+    .hero-h1 {
+      font-size: clamp(42px, 9.2vw, 102px);
       font-weight: 800;
       letter-spacing: -0.045em;
       line-height: 0.98;
-      color: #fff;
-      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
     }
 
-    .hero-sub {
-      margin: 20px auto 0;
-      max-width: 540px;
-      font-size: clamp(14px, 1.8vw, 17px);
+    .hero-lead {
+      margin: 18px auto 0;
+      max-width: 520px;
+      font-size: clamp(13px, 1.65vw, 16px);
       font-weight: 400;
-      color: rgba(243, 244, 246, 0.88);
-      line-height: 1.55;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      color: rgba(243, 244, 246, 0.9);
+      line-height: 1.5;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
     }
 
-    .scroll-down {
-      margin: 30px auto 0;
-      width: 38px;
-      height: 38px;
+    .hero-arrow {
+      margin: 26px auto 0;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(7, 7, 9, 0.55);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(7, 7, 9, 0.45);
+      backdrop-filter: blur(6px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      color: #ffffff;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .scroll-down:hover {
+    .hero-arrow:hover {
       transform: translateY(3px);
-      background: #fff;
+      background: #ffffff;
       color: #070709;
-      border-color: #fff;
     }
 
     /* Sections */
-    .section {
+    .page-section {
       position: relative;
       z-index: 2;
-      padding: 104px 0;
+      padding: 108px 0;
     }
 
-    .section-title-center {
+    .big-heading {
       text-align: center;
       font-size: clamp(32px, 5vw, 56px);
       font-weight: 800;
       letter-spacing: -0.035em;
       text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 52px;
+      color: #ffffff;
+      margin-bottom: 54px;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(20px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.in {
+    .reveal.shown {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Works: 3 cards with layered preview stack */
-    .works-grid {
+    /* Section 1: Works */
+    .works-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
-    .work-card {
-      background: rgba(12, 13, 16, 0.84);
+    .work-panel {
+      background: rgba(12, 13, 16, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     }
 
-    .work-card:hover {
-      border-color: var(--line-strong);
-      background: rgba(16, 18, 23, 0.92);
-      transform: translateY(-3px);
+    .work-panel:hover {
+      border-color: var(--border-hover);
+      background: rgba(17, 19, 24, 0.94);
+      transform: translateY(-2px);
     }
 
-    .stack-box {
+    .preview-stack {
       position: relative;
-      height: 176px;
+      height: 174px;
       border-radius: 11px;
       background: #08090c;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -268,71 +267,70 @@
       margin-bottom: 16px;
     }
 
-    .stack-layer {
+    .preview-tile {
       position: absolute;
-      width: 68%;
-      height: 76%;
-      border-radius: 9px;
+      width: 66%;
+      height: 74%;
+      border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(155deg, #1a1d28 0%, #0a0b0e 100%);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
-      padding: 11px 12px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
     }
 
-    .stack-layer:nth-child(1) {
+    .preview-tile.t1 {
       top: 12px;
       left: 12px;
       z-index: 1;
-      background: linear-gradient(150deg, #1b2030 0%, #0a0b0e 100%);
+      background: linear-gradient(155deg, #1b2030 0%, #090a0e 100%);
     }
 
-    .stack-layer:nth-child(2) {
+    .preview-tile.t2 {
       top: 28px;
       left: 22%;
       z-index: 2;
-      background: linear-gradient(150deg, #242136 0%, #0b0c10 100%);
+      background: linear-gradient(155deg, #27223a 0%, #0a0b0f 100%);
     }
 
-    .stack-layer:nth-child(3) {
+    .preview-tile.t3 {
       top: 44px;
-      left: 33%;
+      left: 34%;
       z-index: 3;
-      background: linear-gradient(150deg, #192629 0%, #090b0d 100%);
+      background: linear-gradient(155deg, #172427 0%, #090a0d 100%);
     }
 
-    .stack-layer:hover {
-      z-index: 10 !important;
-      transform: translateY(-6px);
+    .preview-tile:hover {
+      z-index: 10;
+      transform: translateY(-5px);
       border-color: rgba(255, 255, 255, 0.42);
     }
 
-    .layer-kicker {
+    .tile-badge {
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.62);
     }
 
-    .layer-name {
+    .tile-title {
       font-size: 12px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       line-height: 1.25;
     }
 
-    .layer-line {
+    .tile-bar {
       height: 3px;
-      width: 55%;
+      width: 52%;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.24);
     }
 
-    .work-sub {
+    .work-category {
       font-size: 11px;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -341,19 +339,19 @@
     .work-name {
       font-size: 18px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       margin-bottom: 8px;
       letter-spacing: -0.02em;
     }
 
-    .work-desc {
+    .work-text {
       font-size: 13px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       line-height: 1.5;
     }
 
-    /* Pricing list */
-    .pricing-top {
+    /* Section 2: Pricing */
+    .pricing-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -362,89 +360,89 @@
       flex-wrap: wrap;
     }
 
-    .pricing-top .section-title-center {
+    .pricing-head .big-heading {
       text-align: left;
       margin-bottom: 0;
     }
 
-    .pricing-side-note {
-      max-width: 310px;
+    .pricing-hint {
+      max-width: 300px;
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       text-align: right;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .price-table {
-      border-top: 1px solid var(--line);
+    .price-rows {
+      border-top: 1px solid var(--border);
     }
 
-    .price-item {
+    .price-line {
       display: grid;
       grid-template-columns: 220px 1fr auto auto;
       align-items: center;
       gap: 20px;
       padding: 20px 8px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
       transition: background 0.2s ease, padding-left 0.2s ease;
     }
 
-    .price-item:hover {
+    .price-line:hover {
       background: rgba(255, 255, 255, 0.025);
       padding-left: 14px;
     }
 
-    .price-item-title {
+    .price-label {
       font-size: 17px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       letter-spacing: -0.015em;
     }
 
-    .price-item-desc {
+    .price-about {
       font-size: 13px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
     }
 
-    .price-item-amount {
+    .price-tag {
       font-size: 14px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       white-space: nowrap;
     }
 
-    .price-item-btn {
+    .price-link {
       font-size: 12px;
       font-weight: 500;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       white-space: nowrap;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .price-item:hover .price-item-btn {
-      color: #fff;
+    .price-line:hover .price-link {
+      color: #ffffff;
       transform: translateX(3px);
     }
 
-    /* Process: 4 steps */
-    .process-grid {
+    /* Section 3: How I work */
+    .process-cols {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 24px;
     }
 
-    .process-col {
+    .process-step {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
       padding: 18px;
       border-radius: 14px;
-      background: rgba(12, 13, 16, 0.52);
+      background: rgba(12, 13, 16, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .process-num {
+    .step-code {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
@@ -452,49 +450,49 @@
       margin-bottom: 12px;
     }
 
-    .process-name {
+    .step-heading {
       font-size: 18px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       margin-bottom: 8px;
       letter-spacing: -0.02em;
     }
 
-    .process-desc {
+    .step-copy {
       font-size: 13px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       line-height: 1.5;
     }
 
-    .process-caption {
+    .step-note {
       padding-top: 12px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    /* CTA block */
-    .cta-wrap {
+    /* Section 4: CTA */
+    .cta-center {
       text-align: center;
-      padding: 24px 0 16px;
+      padding: 20px 0 12px;
     }
 
-    .cta-heading {
+    .cta-title {
       font-size: clamp(38px, 7.5vw, 84px);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.02;
-      color: #fff;
+      color: #ffffff;
     }
 
-    .cta-text {
+    .cta-desc {
       margin: 14px auto 30px;
       max-width: 440px;
       font-size: 15px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
     }
 
-    .cta-buttons {
+    .cta-group {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -502,51 +500,51 @@
       flex-wrap: wrap;
     }
 
-    .pill-solid {
+    .pill-btn-light {
       padding: 12px 22px;
       border-radius: 999px;
-      background: #fff;
+      background: #ffffff;
       color: #070709;
       font-size: 13px;
       font-weight: 600;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .pill-solid:hover {
+    .pill-btn-light:hover {
       transform: translateY(-2px);
       opacity: 0.92;
     }
 
-    .pill-ghost {
+    .pill-btn-dark {
       padding: 12px 20px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: rgba(12, 13, 16, 0.75);
-      color: #fff;
+      border: 1px solid var(--border-hover);
+      background: rgba(12, 13, 16, 0.78);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 500;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .pill-ghost:hover {
+    .pill-btn-dark:hover {
       transform: translateY(-2px);
-      border-color: #fff;
+      border-color: #ffffff;
       background: rgba(255, 255, 255, 0.08);
     }
 
     /* Footer */
-    .site-footer {
+    .footer-bar {
       position: relative;
       z-index: 2;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
       padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* Modal */
-    .modal-bg {
+    /* Inquiry Modal */
+    .dialog-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
@@ -558,382 +556,382 @@
       padding: 16px;
     }
 
-    .modal-bg.open {
+    .dialog-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
+    .dialog-box {
       width: 100%;
       max-width: 430px;
       background: #101218;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-hover);
       border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
     }
 
-    .modal-head {
+    .dialog-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
     }
 
-    .modal-head h3 {
+    .dialog-top h3 {
       font-size: 17px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
     }
 
-    .modal-x {
+    .dialog-close {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      color: var(--text-dim);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
       font-size: 16px;
     }
 
-    .form-field {
+    .input-group {
       margin-bottom: 14px;
     }
 
-    .form-field label {
+    .input-group label {
       display: block;
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .form-field select,
-    .form-field textarea {
+    .input-group select,
+    .input-group textarea {
       width: 100%;
       border-radius: 11px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       background: #08090d;
-      color: #fff;
+      color: #ffffff;
       font-family: inherit;
       font-size: 14px;
       padding: 10px 12px;
       outline: none;
     }
 
-    .modal-btns {
+    .dialog-actions {
       display: flex;
       gap: 10px;
       margin-top: 16px;
     }
 
-    .modal-btns .pill-solid,
-    .modal-btns .pill-ghost {
+    .dialog-actions .pill-btn-light,
+    .dialog-actions .pill-btn-dark {
       flex: 1;
       text-align: center;
     }
 
-    /* Mobile adaptation */
+    /* Mobile responsive layout */
     @media (max-width: 960px) {
-      .works-grid {
+      .works-row {
         grid-template-columns: 1fr;
         gap: 16px;
       }
-      .process-grid {
+      .process-cols {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
-      .pricing-side-note {
+      .pricing-hint {
         text-align: left;
       }
     }
 
     @media (max-width: 680px) {
       .container,
-      .header-inner {
+      .topbar-inner {
         padding: 0 16px;
       }
-      .nav {
+      .top-nav {
         display: none;
       }
-      .section {
+      .page-section {
         padding: 72px 0;
       }
-      .section-title-center {
+      .big-heading {
         margin-bottom: 32px;
       }
-      .stack-box {
-        height: 156px;
+      .preview-stack {
+        height: 152px;
       }
-      .price-item {
+      .price-line {
         grid-template-columns: 1fr auto;
         grid-template-areas:
-          "title amount"
+          "title price"
           "desc desc"
-          "action action";
+          "link link";
         gap: 6px 12px;
         padding: 16px 4px;
       }
-      .price-item-title {
+      .price-label {
         grid-area: title;
         font-size: 16px;
       }
-      .price-item-amount {
-        grid-area: amount;
+      .price-tag {
+        grid-area: price;
         font-size: 13px;
       }
-      .price-item-desc {
+      .price-about {
         grid-area: desc;
       }
-      .price-item-btn {
-        grid-area: action;
+      .price-link {
+        grid-area: link;
         justify-self: start;
         margin-top: 4px;
       }
-      .process-grid {
+      .process-cols {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-      .cta-buttons {
+      .cta-group {
         flex-direction: column;
         align-items: stretch;
         max-width: 320px;
         margin: 0 auto;
       }
-      .pill-solid,
-      .pill-ghost {
+      .pill-btn-light,
+      .pill-btn-dark {
         text-align: center;
       }
     }
   </style>
 </head>
 <body>
-  <canvas id="flowers-canvas"></canvas>
+  <canvas id="meadow-canvas"></canvas>
 
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#top" class="brand">AlwaysStudio</a>
-      <nav class="nav">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-link">AlwaysStudio</a>
+      <nav class="top-nav">
         <a href="#works">РАБОТЫ</a>
         <a href="#pricing">ЦЕНЫ</a>
         <a href="#process">КАК РАБОТАЮ</a>
       </nav>
-      <button type="button" class="header-btn" data-open-modal="Обсудить проект">Написать</button>
+      <button type="button" class="top-cta" data-preset="Обсудить проект">Написать</button>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="hero-inner">
-        <h1 class="hero-title">AlwaysStudio</h1>
-        <p class="hero-sub">Сайты, Telegram Mini Apps и боты, которые собираю под задачу. Чистый интерфейс, понятная логика и запуск без шаблонных рамок.</p>
-        <a href="#works" class="scroll-down" aria-label="Вниз к работам">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+      <div class="hero-box">
+        <h1 class="hero-h1">AlwaysStudio</h1>
+        <p class="hero-lead">Сайты, Telegram Mini Apps и боты, которые собираю под задачу.<br />Чистый интерфейс, понятная логика и быстрый запуск.</p>
+        <a href="#works" class="hero-arrow" aria-label="Вниз к работам">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M8 13l-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
       </div>
     </section>
 
-    <section class="section" id="works">
+    <section class="page-section" id="works">
       <div class="container">
-        <h2 class="section-title-center reveal">мои работы</h2>
-        <div class="works-grid">
-          <article class="work-card reveal">
-            <div class="stack-box">
-              <div class="stack-layer">
-                <span class="layer-kicker">Лендинг</span>
-                <span class="layer-name">Презентация и заявки</span>
-                <span class="layer-line"></span>
+        <h2 class="big-heading reveal">мои работы</h2>
+        <div class="works-row">
+          <article class="work-panel reveal">
+            <div class="preview-stack">
+              <div class="preview-tile t1">
+                <span class="tile-badge">Веб-сайт</span>
+                <span class="tile-title">Лендинг и заявки</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Каталог</span>
-                <span class="layer-name">Карточки и цены</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t2">
+                <span class="tile-badge">Витрина</span>
+                <span class="tile-title">Каталог товаров</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Визитка</span>
-                <span class="layer-name">Ссылки и контакты</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t3">
+                <span class="tile-badge">Визитка</span>
+                <span class="tile-title">Ссылки и кейсы</span>
+                <span class="tile-bar"></span>
               </div>
             </div>
-            <div class="work-sub">Веб-проекты • быстрый запуск</div>
+            <div class="work-category">Сайты • быстрый запуск</div>
             <h3 class="work-name">Сайты и витрины</h3>
-            <p class="work-desc">Лендинги, сайты-визитки и магазины с аккуратной вёрсткой, адаптацией под телефон и быстрой загрузкой.</p>
+            <p class="work-text">Лендинги, сайты-визитки и магазины с аккуратной вёрсткой, адаптацией под телефон и быстрой загрузкой.</p>
           </article>
 
-          <article class="work-card reveal">
-            <div class="stack-box">
-              <div class="stack-layer">
-                <span class="layer-kicker">Mini App</span>
-                <span class="layer-name">Главный экран</span>
-                <span class="layer-line"></span>
+          <article class="work-panel reveal">
+            <div class="preview-stack">
+              <div class="preview-tile t1">
+                <span class="tile-badge">Mini App</span>
+                <span class="tile-title">Главный экран</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Модули</span>
-                <span class="layer-name">Уроки и карточки</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t2">
+                <span class="tile-badge">Модули</span>
+                <span class="tile-title">Карточки и шаги</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Интерфейс</span>
-                <span class="layer-name">Удобно в Telegram</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t3">
+                <span class="tile-badge">Telegram</span>
+                <span class="tile-title">Мобильный UX</span>
+                <span class="tile-bar"></span>
               </div>
             </div>
-            <div class="work-sub">Внутри Telegram • без установки</div>
+            <div class="work-category">Внутри Telegram • без установки</div>
             <h3 class="work-name">Telegram Mini Apps</h3>
-            <p class="work-desc">Интерактивные приложения внутри Telegram: каталоги, мини-сервисы и экраны с навигацией под смартфон.</p>
+            <p class="work-text">Приложения внутри Telegram: витрины, трекеры, каталоги и сервисы с удобным управлением с телефона.</p>
           </article>
 
-          <article class="work-card reveal">
-            <div class="stack-box">
-              <div class="stack-layer">
-                <span class="layer-kicker">Python / aiogram</span>
-                <span class="layer-name">Команды и кнопки</span>
-                <span class="layer-line"></span>
+          <article class="work-panel reveal">
+            <div class="preview-stack">
+              <div class="preview-tile t1">
+                <span class="tile-badge">Python / aiogram</span>
+                <span class="tile-title">Кнопки и меню</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Автоматизация</span>
-                <span class="layer-name">Уведомления и API</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t2">
+                <span class="tile-badge">Сценарии</span>
+                <span class="tile-title">Заявки и API</span>
+                <span class="tile-bar"></span>
               </div>
-              <div class="stack-layer">
-                <span class="layer-kicker">Сервер</span>
-                <span class="layer-name">Работа 24/7</span>
-                <span class="layer-line"></span>
+              <div class="preview-tile t3">
+                <span class="tile-badge">24/7</span>
+                <span class="tile-title">Уведомления</span>
+                <span class="tile-bar"></span>
               </div>
             </div>
-            <div class="work-sub">Боты • сценарии и API</div>
+            <div class="work-category">Боты • автоматизация и API</div>
             <h3 class="work-name">Telegram-боты</h3>
-            <p class="work-desc">Боты для приёма заявок, расписаний, утилиты с подключением API и понятной логикой под задачу.</p>
+            <p class="work-text">Боты для приёма заявок, уведомлений, работы с API и повседневных задач с понятной логикой.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pricing">
+    <section class="page-section" id="pricing">
       <div class="container">
-        <div class="pricing-top reveal">
-          <h2 class="section-title-center">сколько стоит</h2>
-          <p class="pricing-side-note">Точная цена зависит от задачи, объёма экранов и логики — напиши, что нужно, и я подскажу формат и сроки.</p>
+        <div class="pricing-head reveal">
+          <h2 class="big-heading">сколько стоит</h2>
+          <p class="pricing-hint">Точная цена зависит от задачи, объёма экранов и логики — напиши, и я подскажу формат и сроки.</p>
         </div>
 
-        <div class="price-table reveal">
-          <div class="price-item">
-            <div class="price-item-title">сайт-визитка</div>
-            <div class="price-item-desc">Одностраничный сайт с информацией о проекте, примерами и переходом в связь.</div>
-            <div class="price-item-amount">по запросу</div>
-            <button type="button" class="price-item-btn" data-open-modal="Сайт-визитка">обсудить →</button>
+        <div class="price-rows reveal">
+          <div class="price-line">
+            <div class="price-label">сайт-визитка</div>
+            <div class="price-about">Одностраничный сайт с ключевой информацией о проекте, примерами и переходом в связь.</div>
+            <div class="price-tag">по запросу</div>
+            <button type="button" class="price-link" data-preset="Сайт-визитка">обсудить →</button>
           </div>
 
-          <div class="price-item">
-            <div class="price-item-title">витрина / магазин</div>
-            <div class="price-item-desc">Каталог товаров или услуг с разделами, карточками и оформлением заказа.</div>
-            <div class="price-item-amount">по запросу</div>
-            <button type="button" class="price-item-btn" data-open-modal="Витрина / магазин">обсудить →</button>
+          <div class="price-line">
+            <div class="price-label">витрина / магазин</div>
+            <div class="price-about">Каталог товаров или услуг с разделами, карточками и оформлением заказа.</div>
+            <div class="price-tag">по запросу</div>
+            <button type="button" class="price-link" data-preset="Витрина / магазин">обсудить →</button>
           </div>
 
-          <div class="price-item">
-            <div class="price-item-title">Telegram Mini App</div>
-            <div class="price-item-desc">Веб-приложение внутри Telegram под мобильный экран с удобными экранами.</div>
-            <div class="price-item-amount">по запросу</div>
-            <button type="button" class="price-item-btn" data-open-modal="Telegram Mini App">обсудить →</button>
+          <div class="price-line">
+            <div class="price-label">Telegram Mini App</div>
+            <div class="price-about">Веб-приложение внутри Telegram под мобильный экран с удобными экранами.</div>
+            <div class="price-tag">по запросу</div>
+            <button type="button" class="price-link" data-preset="Telegram Mini App">обсудить →</button>
           </div>
 
-          <div class="price-item">
-            <div class="price-item-title">Telegram-бот</div>
-            <div class="price-item-desc">Бот с кнопками, сценариями, уведомлениями или внешним API под твою задачу.</div>
-            <div class="price-item-amount">по запросу</div>
-            <button type="button" class="price-item-btn" data-open-modal="Telegram-бот">обсудить →</button>
+          <div class="price-line">
+            <div class="price-label">Telegram-бот</div>
+            <div class="price-about">Бот с кнопками, сценариями, уведомлениями или внешним API под твою задачу.</div>
+            <div class="price-tag">по запросу</div>
+            <button type="button" class="price-link" data-preset="Telegram-бот">обсудить →</button>
           </div>
 
-          <div class="price-item">
-            <div class="price-item-title">доработка / редизайн</div>
-            <div class="price-item-desc">Обновим интерфейс, исправим логику, поправим адаптив или добавим новые блоки.</div>
-            <div class="price-item-amount">по запросу</div>
-            <button type="button" class="price-item-btn" data-open-modal="Доработка / редизайн">обсудить →</button>
+          <div class="price-line">
+            <div class="price-label">доработка / редизайн</div>
+            <div class="price-about">Обновим интерфейс, исправим логику, поправим адаптив или добавим новые разделы.</div>
+            <div class="price-tag">по запросу</div>
+            <button type="button" class="price-link" data-preset="Доработка / редизайн">обсудить →</button>
           </div>
 
-          <div class="price-item">
-            <div class="price-item-title">своя идея</div>
-            <div class="price-item-desc">Нестандартный формат, мини-игра, инструмент или связка сайта и бота — опиши задачу.</div>
-            <div class="price-item-amount">по задаче</div>
-            <button type="button" class="price-item-btn" data-open-modal="Своя идея">написать →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="process">
-      <div class="container">
-        <h2 class="section-title-center reveal">как я работаю</h2>
-        <div class="process-grid">
-          <div class="process-col reveal">
-            <div>
-              <div class="process-num">01</div>
-              <h3 class="process-name">Заявка</h3>
-              <p class="process-desc">Пишешь в Telegram, что нужно сделать, для какой цели и какие примеры нравятся.</p>
-            </div>
-            <div class="process-caption">коротко и по делу</div>
-          </div>
-
-          <div class="process-col reveal">
-            <div>
-              <div class="process-num">02</div>
-              <h3 class="process-name">Детали и старт</h3>
-              <p class="process-desc">Обсуждаем структуру, логику и сроки, после чего переходим к сборке проекта.</p>
-            </div>
-            <div class="process-caption">понятный план работы</div>
-          </div>
-
-          <div class="process-col reveal">
-            <div>
-              <div class="process-num">03</div>
-              <h3 class="process-name">Сборка и правки</h3>
-              <p class="process-desc">Собираю интерфейс и логику, показываю результат по ссылке и вносим правки.</p>
-            </div>
-            <div class="process-caption">проверка на телефоне и ПК</div>
-          </div>
-
-          <div class="process-col reveal">
-            <div>
-              <div class="process-num">04</div>
-              <h3 class="process-name">Запуск</h3>
-              <p class="process-desc">Передаю готовый проект или выкладываем его в сеть — всё работает и готово к людям.</p>
-            </div>
-            <div class="process-caption">файлы и ссылки в комплекте</div>
+          <div class="price-line">
+            <div class="price-label">своя идея</div>
+            <div class="price-about">Нестандартный формат, мини-игра, инструмент или связка сайта и бота — опиши задачу.</div>
+            <div class="price-tag">по задаче</div>
+            <button type="button" class="price-link" data-preset="Своя идея">написать →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="page-section" id="process">
       <div class="container">
-        <div class="cta-wrap reveal">
-          <h2 class="cta-heading">есть проект?</h2>
-          <p class="cta-text">Напиши, что нужно, — отвечу с идеями и сроками.</p>
-          <div class="cta-buttons">
-            <a href="https://t.me/alwayssowdev" target="_blank" rel="noopener noreferrer" class="pill-solid">Написать @alwayssowdev</a>
-            <a href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener noreferrer" class="pill-ghost">Telegram-канал ↗</a>
-            <button type="button" class="pill-ghost" id="copy-tg">Скопировать @alwayssowdev</button>
+        <h2 class="big-heading reveal">как я работаю</h2>
+        <div class="process-cols">
+          <div class="process-step reveal">
+            <div>
+              <div class="step-code">01</div>
+              <h3 class="step-heading">Заявка</h3>
+              <p class="step-copy">Пишешь в Telegram, что нужно сделать, для какой цели и какие примеры нравятся.</p>
+            </div>
+            <div class="step-note">коротко и по делу</div>
+          </div>
+
+          <div class="process-step reveal">
+            <div>
+              <div class="step-code">02</div>
+              <h3 class="step-heading">Детали и старт</h3>
+              <p class="step-copy">Обсуждаем структуру, логику и сроки, после чего переходим к сборке проекта.</p>
+            </div>
+            <div class="step-note">понятный план работы</div>
+          </div>
+
+          <div class="process-step reveal">
+            <div>
+              <div class="step-code">03</div>
+              <h3 class="step-heading">Сборка и правки</h3>
+              <p class="step-copy">Собираю интерфейс и логику, показываю результат по ссылке и вносим правки.</p>
+            </div>
+            <div class="step-note">проверка на телефоне и ПК</div>
+          </div>
+
+          <div class="process-step reveal">
+            <div>
+              <div class="step-code">04</div>
+              <h3 class="step-heading">Запуск</h3>
+              <p class="step-copy">Передаю готовый проект или выкладываем его в сеть — всё работает и готово к людям.</p>
+            </div>
+            <div class="step-note">файлы и ссылки в комплекте</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="contact">
+      <div class="container">
+        <div class="cta-center reveal">
+          <h2 class="cta-title">есть проект?</h2>
+          <p class="cta-desc">Напиши, что нужно, — отвечу с идеями и сроками.</p>
+          <div class="cta-group">
+            <a href="https://t.me/alwayssowdev" target="_blank" rel="noopener noreferrer" class="pill-btn-light">Написать @alwayssowdev</a>
+            <a href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener noreferrer" class="pill-btn-dark">Telegram-канал ↗</a>
+            <button type="button" class="pill-btn-dark" id="copy-tg-btn">Скопировать @alwayssowdev</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer-bar">
     <div class="container">AlwaysStudio • @alwayssowdev</div>
   </footer>
 
   <!-- Modal -->
-  <div class="modal-bg" id="modal-bg" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
-      <div class="modal-head">
+  <div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
+    <div class="dialog-box" role="dialog" aria-modal="true">
+      <div class="dialog-top">
         <h3>Написать в AlwaysStudio</h3>
-        <button type="button" class="modal-x" id="modal-x" aria-label="Закрыть">×</button>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Закрыть">×</button>
       </div>
-      <form id="order-form">
-        <div class="form-field">
-          <label for="order-type">Формат</label>
-          <select id="order-type">
+      <form id="dialog-form">
+        <div class="input-group">
+          <label for="dialog-type">Формат</label>
+          <select id="dialog-type">
             <option value="Сайт-визитка">Сайт-визитка</option>
             <option value="Витрина / магазин">Витрина / магазин</option>
             <option value="Telegram Mini App">Telegram Mini App</option>
@@ -942,80 +940,80 @@
             <option value="Своя идея">Своя идея</option>
           </select>
         </div>
-        <div class="form-field">
-          <label for="order-desc">Коротко опиши задачу</label>
-          <textarea id="order-desc" rows="3" placeholder="Что нужно сделать и к какому сроку?"></textarea>
+        <div class="input-group">
+          <label for="dialog-msg">Коротко опиши задачу</label>
+          <textarea id="dialog-msg" rows="3" placeholder="Что нужно сделать и к какому сроку?"></textarea>
         </div>
-        <div class="modal-btns">
-          <button type="submit" class="pill-solid">Открыть Telegram</button>
-          <button type="button" class="pill-ghost" id="copy-msg">Скопировать</button>
+        <div class="dialog-actions">
+          <button type="submit" class="pill-btn-light">Открыть Telegram</button>
+          <button type="button" class="pill-btn-dark" id="dialog-copy">Скопировать</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const headerEl = document.getElementById('site-header');
+    const topbar = document.getElementById('topbar');
     window.addEventListener('scroll', () => {
-      headerEl.classList.toggle('scrolled', window.scrollY > 20);
+      topbar.classList.toggle('scrolled', window.scrollY > 20);
     }, { passive: true });
 
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
+    const revealItems = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
+          entry.target.classList.add('shown');
+          io.unobserve(entry.target);
         }
       }
     }, { threshold: 0.1 });
-    revealEls.forEach((el) => observer.observe(el));
+    revealItems.forEach((el) => io.observe(el));
 
-    const modalBg = document.getElementById('modal-bg');
-    const modalX = document.getElementById('modal-x');
-    const orderType = document.getElementById('order-type');
-    const orderDesc = document.getElementById('order-desc');
-    const orderForm = document.getElementById('order-form');
-    const copyMsgBtn = document.getElementById('copy-msg');
-    const copyTgBtn = document.getElementById('copy-tg');
+    const backdrop = document.getElementById('dialog-backdrop');
+    const closeBtn = document.getElementById('dialog-close');
+    const typeSelect = document.getElementById('dialog-type');
+    const msgInput = document.getElementById('dialog-msg');
+    const dialogForm = document.getElementById('dialog-form');
+    const dialogCopyBtn = document.getElementById('dialog-copy');
+    const copyTgBtn = document.getElementById('copy-tg-btn');
 
-    document.querySelectorAll('[data-open-modal]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const val = el.getAttribute('data-open-modal');
-        const found = Array.from(orderType.options).some((opt) => opt.value === val);
-        if (found) orderType.value = val;
-        modalBg.classList.add('open');
-        modalBg.setAttribute('aria-hidden', 'false');
-        orderDesc.focus();
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-preset');
+        const exists = Array.from(typeSelect.options).some((o) => o.value === val);
+        if (exists) typeSelect.value = val;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        msgInput.focus();
       });
     });
 
-    function closeModal() {
-      modalBg.classList.remove('open');
-      modalBg.setAttribute('aria-hidden', 'true');
+    function closeDialog() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
     }
 
-    modalX.addEventListener('click', closeModal);
-    modalBg.addEventListener('click', (e) => {
-      if (e.target === modalBg) closeModal();
+    closeBtn.addEventListener('click', closeDialog);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeDialog();
     });
 
-    function getDraftText() {
-      const desc = orderDesc.value.trim();
-      return `Привет, AlwaysStudio! Интересует: ${orderType.value}.${desc ? ' Задача: ' + desc : ''}`;
+    function composeText() {
+      const details = msgInput.value.trim();
+      return `Привет, AlwaysStudio! Интересует: ${typeSelect.value}.${details ? ' Задача: ' + details : ''}`;
     }
 
-    orderForm.addEventListener('submit', (e) => {
+    dialogForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      window.open(`https://t.me/alwayssowdev?text=${encodeURIComponent(getDraftText())}`, '_blank', 'noopener,noreferrer');
-      closeModal();
+      window.open(`https://t.me/alwayssowdev?text=${encodeURIComponent(composeText())}`, '_blank', 'noopener,noreferrer');
+      closeDialog();
     });
 
-    copyMsgBtn.addEventListener('click', async () => {
+    dialogCopyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(getDraftText());
-        copyMsgBtn.textContent = 'Скопировано';
-        setTimeout(() => { copyMsgBtn.textContent = 'Скопировать'; }, 1500);
+        await navigator.clipboard.writeText(composeText());
+        dialogCopyBtn.textContent = 'Скопировано';
+        setTimeout(() => { dialogCopyBtn.textContent = 'Скопировать'; }, 1500);
       } catch (_) {}
     });
 
@@ -1027,170 +1025,176 @@
       } catch (_) {}
     });
 
-    /* Field of white & soft-tinted flowers with leaves, matching the video */
-    const canvas = document.getElementById('flowers-canvas');
+    /* Flower meadow with horizon & scroll lift */
+    const canvas = document.getElementById('meadow-canvas');
     const ctx = canvas.getContext('2d');
-    let vw = 0;
-    let vh = 0;
-    let flowers = [];
-    const cursor = { x: -9999, y: -9999, active: false };
+    let w = 0;
+    let h = 0;
+    let blooms = [];
+    let stars = [];
+    const pointer = { x: -9999, y: -9999, active: false };
+    const petalPalette = ['#f8fafc', '#f3f4f6', '#e8ecf8', '#eef2ff', '#f5f3ff'];
 
-    const tints = ['#f8fafc', '#f1f5f9', '#e2e8f0', '#eef2ff', '#f0f9ff', '#fdf2f8'];
-
-    function buildField() {
+    function initScene() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-      canvas.width = Math.floor(vw * dpr);
-      canvas.height = Math.floor(vh * dpr);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const isMobile = vw < 680;
-      const total = isMobile
-        ? Math.min(130, Math.max(70, Math.floor((vw * vh) / 6500)))
-        : Math.min(280, Math.max(150, Math.floor((vw * vh) / 6200)));
+      const mobile = w < 680;
+      const starCount = mobile ? 45 : 110;
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * (h * 0.56),
+        r: Math.random() * 1.15 + 0.3,
+        a: Math.random() * 0.45 + 0.1
+      }));
 
-      flowers = Array.from({ length: total }, (_, idx) => {
-        // Depth 0 = far horizon near middle of screen, 1 = close foreground at bottom
-        const depth = Math.pow((idx + Math.random() * 0.4) / total, 1.35);
-        const x = Math.random() * vw;
-        // Sloped meadow curve like in the video: higher in center, lower at edges
-        const centerCurve = Math.sin((x / Math.max(1, vw)) * Math.PI) * (vh * 0.08);
-        const baseY = vh * (0.43 + depth * 0.62) - centerCurve * (1 - depth * 0.6);
+      const count = mobile
+        ? Math.min(150, Math.max(80, Math.floor((w * h) / 5500)))
+        : Math.min(340, Math.max(190, Math.floor((w * h) / 4800)));
+
+      blooms = Array.from({ length: count }, (_, i) => {
+        const depth = Math.pow((i + Math.random() * 0.35) / count, 1.3);
+        const x = Math.random() * w;
+        const arch = Math.sin((x / Math.max(1, w)) * Math.PI) * (h * 0.065);
+        const y = h * (0.45 + depth * 0.62) - arch * (1 - depth * 0.55);
 
         return {
           baseX: x,
-          baseY: baseY,
+          baseY: y,
           x: x,
-          y: baseY,
+          y: y,
           vx: 0,
           vy: 0,
           depth: depth,
-          size: (isMobile ? 2.4 : 2.8) + depth * (isMobile ? 6.5 : 10.5),
-          petals: idx % 3 === 0 ? 6 : 5,
+          size: (mobile ? 2.2 : 2.6) + depth * (mobile ? 6.2 : 10.2),
+          petals: i % 4 === 0 ? 5 : 4,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.004,
+          spin: (Math.random() - 0.5) * 0.0035,
           phase: Math.random() * Math.PI * 2,
-          tint: tints[idx % tints.length],
-          hasLeaf: depth > 0.25 && idx % 2 === 0,
-          leafAngle: (Math.random() - 0.5) * 1.4,
-          alpha: 0.22 + depth * 0.76
+          color: petalPalette[i % petalPalette.length],
+          leaf: depth > 0.35 && i % 3 === 0,
+          alpha: 0.2 + depth * 0.78
         };
       });
 
-      flowers.sort((a, b) => a.depth - b.depth);
+      blooms.sort((a, b) => a.depth - b.depth);
     }
 
-    window.addEventListener('resize', buildField);
+    window.addEventListener('resize', initScene);
     window.addEventListener('mousemove', (e) => {
-      cursor.x = e.clientX;
-      cursor.y = e.clientY;
-      cursor.active = true;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
     }, { passive: true });
     window.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches[0]) {
-        cursor.x = e.touches[0].clientX;
-        cursor.y = e.touches[0].clientY;
-        cursor.active = true;
+        pointer.x = e.touches[0].clientX;
+        pointer.y = e.touches[0].clientY;
+        pointer.active = true;
       }
     }, { passive: true });
     window.addEventListener('touchend', () => {
-      cursor.active = false;
+      pointer.active = false;
     }, { passive: true });
     window.addEventListener('mouseleave', () => {
-      cursor.active = false;
+      pointer.active = false;
     });
 
-    function drawFlower(f, scrollY, globalAlpha) {
-      // Move flowers upward/outward on scroll just like the video
-      const parallaxY = scrollY * (0.45 + f.depth * 0.55);
-      const screenY = f.y - parallaxY;
-      if (screenY < -50 || screenY > vh + 50) return;
+    function drawBloom(b, scrollY, sceneAlpha) {
+      const lift = scrollY * (0.65 + b.depth * 0.7);
+      const sy = b.y - lift;
+      if (sy < -60 || sy > h + 60) return;
 
       ctx.save();
-      ctx.globalAlpha = globalAlpha * f.alpha;
+      ctx.globalAlpha = sceneAlpha * b.alpha;
 
-      if (f.hasLeaf) {
-        ctx.save();
-        ctx.translate(f.x, screenY + f.size * 0.35);
-        ctx.rotate(f.leafAngle);
-        ctx.fillStyle = '#2d4a37';
+      if (b.leaf) {
+        ctx.fillStyle = '#253c2e';
         ctx.beginPath();
-        ctx.ellipse(f.size * 0.55, 0, f.size * 0.55, f.size * 0.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.translate(f.x, screenY);
-      ctx.rotate(f.angle);
-      ctx.fillStyle = f.tint;
-
-      for (let i = 0; i < f.petals; i++) {
-        ctx.rotate((Math.PI * 2) / f.petals);
-        ctx.beginPath();
-        ctx.ellipse(0, f.size * 0.68, f.size * 0.34, f.size * 0.68, 0, 0, Math.PI * 2);
+        ctx.ellipse(b.x + b.size * 0.45, sy + b.size * 0.4, b.size * 0.5, b.size * 0.18, 0.35, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ctx.fillStyle = f.depth > 0.55 ? '#94a3b8' : '#cbd5e1';
+      ctx.translate(b.x, sy);
+      ctx.rotate(b.angle);
+      ctx.fillStyle = b.color;
+
+      for (let p = 0; p < b.petals; p++) {
+        ctx.rotate((Math.PI * 2) / b.petals);
+        ctx.beginPath();
+        ctx.ellipse(0, b.size * 0.66, b.size * 0.36, b.size * 0.66, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = b.depth > 0.5 ? '#9ca3af' : '#d1d5db';
       ctx.beginPath();
-      ctx.arc(0, 0, f.size * 0.22, 0, Math.PI * 2);
+      ctx.arc(0, 0, b.size * 0.2, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
 
-    let t = 0;
-    function tick() {
-      t += 0.014;
-      ctx.clearRect(0, 0, vw, vh);
-
-      // Subtle horizon glow like in the video
-      const grad = ctx.createRadialGradient(vw * 0.5, vh * 0.56, 20, vw * 0.5, vh * 0.62, Math.max(vw, vh) * 0.65);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.045)');
-      grad.addColorStop(0.6, 'rgba(255, 255, 255, 0.015)');
-      grad.addColorStop(1, 'rgba(7, 7, 9, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, vw, vh);
+    let time = 0;
+    function frame() {
+      time += 0.013;
+      ctx.clearRect(0, 0, w, h);
 
       const scrollY = window.scrollY;
-      const fadeByScroll = Math.max(0.08, 1 - scrollY / (vh * 1.15));
+      const sceneAlpha = Math.max(0, 1 - scrollY / (h * 0.85));
 
-      for (const f of flowers) {
-        const swayAmp = 2.5 + f.depth * 6.5;
-        const targetX = f.baseX + Math.cos(t + f.phase) * swayAmp;
-        const targetY = f.baseY + Math.sin(t * 0.85 + f.phase) * (swayAmp * 0.55);
-
-        if (cursor.active) {
-          const currentScreenY = f.y - scrollY * (0.45 + f.depth * 0.55);
-          const dx = f.x - cursor.x;
-          const dy = currentScreenY - cursor.y;
-          const dist = Math.hypot(dx, dy);
-          const radius = 95 + f.depth * 45;
-          if (dist < radius && dist > 0.1) {
-            const push = (1 - dist / radius) * (1.8 + f.depth * 1.4);
-            f.vx += (dx / dist) * push;
-            f.vy += (dy / dist) * push;
-          }
+      if (sceneAlpha > 0.01) {
+        ctx.save();
+        for (const s of stars) {
+          const sy = s.y - scrollY * 0.25;
+          if (sy < -10 || sy > h) continue;
+          ctx.globalAlpha = sceneAlpha * s.a;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(s.x, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.restore();
 
-        f.vx += (targetX - f.x) * 0.032;
-        f.vy += (targetY - f.y) * 0.032;
-        f.vx *= 0.86;
-        f.vy *= 0.86;
+        for (const b of blooms) {
+          const sway = 2 + b.depth * 5.5;
+          const tx = b.baseX + Math.cos(time + b.phase) * sway;
+          const ty = b.baseY + Math.sin(time * 0.8 + b.phase) * (sway * 0.5);
 
-        f.x += f.vx;
-        f.y += f.vy;
-        f.angle += f.spin;
+          if (pointer.active) {
+            const sy = b.y - scrollY * (0.65 + b.depth * 0.7);
+            const dx = b.x - pointer.x;
+            const dy = sy - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            const rad = 90 + b.depth * 40;
+            if (dist < rad && dist > 0.1) {
+              const push = (1 - dist / rad) * (1.7 + b.depth * 1.3);
+              b.vx += (dx / dist) * push;
+              b.vy += (dy / dist) * push;
+            }
+          }
 
-        drawFlower(f, scrollY, fadeByScroll);
+          b.vx += (tx - b.x) * 0.032;
+          b.vy += (ty - b.y) * 0.032;
+          b.vx *= 0.86;
+          b.vy *= 0.86;
+
+          b.x += b.vx;
+          b.y += b.vy;
+          b.angle += b.spin;
+
+          drawBloom(b, scrollY, sceneAlpha);
+        }
       }
 
-      requestAnimationFrame(tick);
+      requestAnimationFrame(frame);
     }
 
-    buildField();
-    tick();
+    initScene();
+    frame();
   </script>
 </body>
 </html>
