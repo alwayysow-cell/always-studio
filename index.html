@@ -204,6 +204,119 @@
     .dialog-actions { display: flex; gap: 10px; margin-top: 16px; }
     .dialog-actions .pill-btn-light, .dialog-actions .pill-btn-dark { flex: 1; text-align: center; box-shadow: none; }
 
+    /* ===== Interactive demos ===== */
+    .demo-tag {
+      position: absolute; top: 10px; left: 10px; z-index: 5;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px 5px 8px; border-radius: 999px;
+      background: rgba(241,236,224,.95); color: #0b0c0e;
+      font-size: 10px; font-weight: 700;
+    }
+    .demo-tag i { width: 0; height: 0; border-left: 7px solid #0b0c0e; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+    .demo-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .demo-backdrop.open { display: flex; }
+    .demo-box { width: 100%; max-width: 980px; max-height: calc(100svh - 28px); display: flex; flex-direction: column; background: #070708; border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 28px 80px rgba(0,0,0,.9); overflow: hidden; }
+    .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .demo-head h3 { font-family: var(--wide); font-size: clamp(14px, 2vw, 18px); font-weight: 700; letter-spacing: -.04em; color: #fff; }
+    .demo-head p { font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
+    .demo-close { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong); color: #fff; font-size: 17px; }
+    .demo-body { flex: 1; overflow: auto; padding: 20px; display: flex; justify-content: center; align-items: flex-start; background: radial-gradient(90% 60% at 50% 0%, #121215 0%, #070708 70%); }
+    .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+    .demo-foot span { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+    .demo-foot .pill-btn-light { padding: 11px 18px; font-size: 12px; box-shadow: none; white-space: nowrap; }
+
+    /* demo 1: shop in a browser frame */
+    .d-browser { width: 100%; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; background: #0b0b0d; }
+    .d-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #131316; border-bottom: 1px solid var(--border); }
+    .d-bar b { width: 8px; height: 8px; border-radius: 50%; background: #3a3a40; }
+    .d-url { margin-left: 10px; flex: 1; text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); background: #08080a; border-radius: 99px; padding: 4px 0; }
+    .d-shop-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
+    .d-logo { font-family: var(--wide); font-weight: 800; font-size: 16px; letter-spacing: -.05em; color: #fff; }
+    .d-cartbtn { font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 99px; background: var(--cream); color: #0b0c0e; }
+    .d-chips { display: flex; gap: 6px; padding: 0 16px 14px; overflow-x: auto; }
+    .d-chip { flex: none; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border-strong); color: var(--text-secondary); transition: .2s; }
+    .d-chip.on { background: #fff; color: #0b0c0e; border-color: #fff; }
+    .d-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 16px; }
+    .d-prod { border: 1px solid var(--border); border-radius: 12px; background: #0f0f12; overflow: hidden; transition: border-color .2s, transform .25s; animation: dIn .4s both; }
+    .d-prod:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    @keyframes dIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .d-art { aspect-ratio: 1.25; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 35%, #26262c, #0c0c0f); }
+    .d-art svg { width: 46%; height: auto; stroke: #fff; stroke-width: 1.5; fill: rgba(255,255,255,.08); stroke-linejoin: round; stroke-linecap: round; }
+    .d-pinfo { padding: 10px 11px 12px; }
+    .d-pname { font-size: 12px; font-weight: 700; color: #fff; }
+    .d-pcat { font-size: 10px; color: var(--text-muted); margin: 1px 0 8px; }
+    .d-prow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; min-height: 28px; }
+    .d-price { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .d-add { white-space: nowrap; font-size: 10px; font-weight: 700; padding: 6px 10px; border-radius: 99px; background: var(--cream); color: #0b0c0e; }
+    .d-step { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); border-radius: 99px; padding: 2px 4px; }
+    .d-step button { width: 22px; height: 22px; border-radius: 50%; font-size: 14px; font-weight: 700; color: #fff; }
+    .d-step button:hover { background: rgba(255,255,255,.12); }
+    .d-step span { font-size: 11px; font-weight: 700; min-width: 10px; text-align: center; }
+    .d-checkout { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); background: #101013; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .d-checkout b { color: #fff; }
+    .d-checkout button { padding: 8px 16px; border-radius: 99px; background: var(--cream); color: #0b0c0e; font-size: 11px; font-weight: 700; }
+    .d-checkout button:disabled { opacity: .35; cursor: default; }
+
+    /* phones */
+    .d-phone { width: 300px; max-width: 100%; height: 540px; border: 1px solid var(--border-strong); border-radius: 30px; background: #0b0b0e; display: flex; flex-direction: column; overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.7), inset 0 0 0 5px #000; }
+    .d-ptop { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 10px; font-size: 12px; font-weight: 700; color: #fff; }
+    .d-ptop small { font-size: 10px; font-weight: 500; color: var(--text-muted); display: block; }
+    .d-ava { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #000; display: inline-flex; align-items: center; justify-content: center; font-family: var(--wide); font-size: 11px; font-weight: 800; margin-right: 9px; }
+    .d-pbody { flex: 1; overflow: auto; padding: 4px 16px 12px; }
+    .d-tabs { display: flex; border-top: 1px solid var(--border); }
+    .d-tabs button { flex: 1; padding: 12px 0 16px; font-size: 11px; font-weight: 700; color: var(--text-muted); transition: color .2s; }
+    .d-tabs button.on { color: #fff; }
+    .d-tabs button.on::before { content: ""; display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; margin: 0 auto 8px; }
+    .d-tabs button:not(.on)::before { content: ""; display: block; height: 2px; margin-bottom: 8px; }
+    .d-ring { position: relative; width: 120px; height: 120px; margin: 6px auto 16px; }
+    .d-ring svg { transform: rotate(-90deg); }
+    .d-ring circle { fill: none; stroke-width: 7; }
+    .d-ring .bg { stroke: #1d1d22; }
+    .d-ring .fg { stroke: #fff; stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.22,1,.36,1); }
+    .d-ring div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--wide); font-size: 24px; font-weight: 800; letter-spacing: -.05em; color: #fff; }
+    .d-ring div small { font-family: var(--body); font-size: 9px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+    .d-habit { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 12px; background: #111115; text-align: left; font-size: 13px; font-weight: 600; color: #fff; transition: .2s; }
+    .d-habit .box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: .2s; }
+    .d-habit.done { color: var(--text-secondary); }
+    .d-habit.done .box { background: #fff; border-color: #fff; color: #000; }
+    .d-habit.done .t { text-decoration: line-through; }
+    .d-main { margin: 0 16px 12px; padding: 13px; border-radius: 12px; background: var(--cream); color: #0b0c0e; font-size: 13px; font-weight: 700; text-align: center; }
+    .d-bars { display: flex; align-items: flex-end; gap: 8px; height: 190px; padding: 12px 4px 0; }
+    .d-bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .d-bars i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: #2a2a31; transition: height .5s cubic-bezier(.22,1,.36,1); }
+    .d-bars .today i { background: #fff; }
+    .d-bars .today { color: #fff; }
+    .d-note { font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-top: 18px; line-height: 1.5; }
+    .d-toast { position: absolute; left: 50%; bottom: 74px; transform: translate(-50%, 12px); background: #fff; color: #000; font-size: 12px; font-weight: 700; padding: 9px 16px; border-radius: 99px; opacity: 0; pointer-events: none; transition: .3s; white-space: nowrap; z-index: 6; }
+    .d-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* bot chat */
+    .d-chat { display: flex; flex-direction: column; gap: 8px; }
+    .d-msg { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 13px; font-weight: 500; line-height: 1.4; animation: dIn .3s both; }
+    .d-msg.bot { align-self: flex-start; background: #1a1a1f; color: #fff; border-bottom-left-radius: 4px; }
+    .d-msg.me { align-self: flex-end; background: var(--cream); color: #0b0c0e; border-bottom-right-radius: 4px; }
+    .d-inline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .d-inline button { flex: 1 1 auto; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid var(--border-strong); color: #fff; font-size: 12px; font-weight: 600; transition: .2s; }
+    .d-inline button:hover { background: rgba(255,255,255,.16); }
+    .d-inline.used button { opacity: .35; pointer-events: none; }
+    .d-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #1a1a1f; }
+    .d-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8d8e98; animation: dBlink 1s infinite; }
+    .d-typing i:nth-child(2) { animation-delay: .15s; } .d-typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes dBlink { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
+    .d-input { display: flex; gap: 8px; padding: 10px 12px 16px; border-top: 1px solid var(--border); }
+    .d-input input { flex: 1; min-width: 0; border-radius: 99px; border: 1px solid var(--border); background: #08080a; color: #fff; font-family: inherit; font-size: 13px; padding: 10px 14px; outline: none; }
+    .d-input input:disabled { opacity: .5; }
+    .d-input button { width: 38px; height: 38px; border-radius: 50%; background: var(--cream); color: #0b0c0e; font-size: 15px; font-weight: 800; }
+    .d-input button:disabled { opacity: .35; }
+
+    @media (max-width: 680px) {
+      .demo-body { padding: 14px 12px; }
+      .d-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-foot span { display: none; }
+      .demo-foot .pill-btn-light { width: 100%; }
+      .d-phone { height: 500px; }
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .works-row { grid-template-columns: 1fr; gap: 10px; }
@@ -266,8 +379,8 @@
       <div class="container">
         <h2 class="big-heading emboss works-title">мои работы</h2>
         <div class="works-row">
-          <article class="work-panel reveal" style="--delay: 0ms;" data-preset="Сайт-визитка">
-            <div class="preview-stack">
+          <article class="work-panel reveal" style="--delay: 0ms;" data-demo="site">
+            <div class="preview-stack"><span class="demo-tag"><i></i>Интерактив</span>
               <div class="preview-tile t1"><span class="tile-badge">Визитка</span><span class="tile-title">Ссылки и кейсы</span><span class="tile-bar"></span></div>
               <div class="preview-tile t3"><span class="tile-badge">Витрина</span><span class="tile-title">Каталог товаров</span><span class="tile-bar"></span></div>
               <div class="preview-tile t2"><span class="tile-badge">Веб-сайт</span><span class="tile-title">Лендинг и заявки</span><span class="tile-bar"></span></div>
@@ -280,8 +393,8 @@
             </div>
           </article>
 
-          <article class="work-panel reveal" style="--delay: 100ms;" data-preset="Telegram Mini App">
-            <div class="preview-stack">
+          <article class="work-panel reveal" style="--delay: 100ms;" data-demo="app">
+            <div class="preview-stack"><span class="demo-tag"><i></i>Интерактив</span>
               <div class="preview-tile t1"><span class="tile-badge">Telegram</span><span class="tile-title">Мобильный UX</span><span class="tile-bar"></span></div>
               <div class="preview-tile t3"><span class="tile-badge">Модули</span><span class="tile-title">Карточки и шаги</span><span class="tile-bar"></span></div>
               <div class="preview-tile t2"><span class="tile-badge">Mini App</span><span class="tile-title">Главный экран</span><span class="tile-bar"></span></div>
@@ -294,8 +407,8 @@
             </div>
           </article>
 
-          <article class="work-panel reveal" style="--delay: 200ms;" data-preset="Telegram-бот">
-            <div class="preview-stack">
+          <article class="work-panel reveal" style="--delay: 200ms;" data-demo="bot">
+            <div class="preview-stack"><span class="demo-tag"><i></i>Интерактив</span>
               <div class="preview-tile t1"><span class="tile-badge">24/7</span><span class="tile-title">Уведомления</span><span class="tile-bar"></span></div>
               <div class="preview-tile t3"><span class="tile-badge">Сценарии</span><span class="tile-title">Заявки и API</span><span class="tile-bar"></span></div>
               <div class="preview-tile t2"><span class="tile-badge">Python / aiogram</span><span class="tile-title">Кнопки и меню</span><span class="tile-bar"></span></div>
@@ -411,6 +524,21 @@
   <footer class="footer-bar">
     <div class="container">AlwaysStudio • by alwayssow • @alwayssowdev</div>
   </footer>
+
+  <!-- Interactive demo modal -->
+  <div class="demo-backdrop" id="demo-backdrop" aria-hidden="true">
+    <div class="demo-box" role="dialog" aria-modal="true">
+      <div class="demo-head">
+        <div><h3 id="demo-title"></h3><p id="demo-sub"></p></div>
+        <button type="button" class="demo-close" id="demo-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="demo-body" id="demo-body"></div>
+      <div class="demo-foot">
+        <span>Это демо: ничего никуда не отправляется</span>
+        <button type="button" class="pill-btn-light" id="demo-order">Заказать такое →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal -->
   <div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
@@ -750,6 +878,185 @@
 
     initMeadow(true);
     requestAnimationFrame(render);
+  
+    /* ===================== INTERACTIVE DEMOS ===================== */
+    const demoBackdrop = document.getElementById('demo-backdrop');
+    const demoBody = document.getElementById('demo-body');
+    const demoTitle = document.getElementById('demo-title');
+    const demoSub = document.getElementById('demo-sub');
+    let demoPreset = '';
+
+    const ART = {
+      candle: '<svg viewBox="0 0 80 80"><rect x="28" y="38" width="24" height="28" rx="3"/><path d="M40 16C33 25 36 33 40 33C44 33 47 25 40 16Z" fill="#fff"/><path d="M40 33V38"/></svg>',
+      vase: '<svg viewBox="0 0 80 80"><path d="M32 16H48C48 27 58 31 58 47C58 58 52 64 40 64C28 64 22 58 22 47C22 31 32 27 32 16Z"/></svg>',
+      lamp: '<svg viewBox="0 0 80 80"><path d="M26 40L32 18H48L54 40Z"/><path d="M40 40V62"/><ellipse cx="40" cy="65" rx="13" ry="3.5"/></svg>',
+      plaid: '<svg viewBox="0 0 80 80"><rect x="14" y="22" width="52" height="36" rx="3"/><path d="M31 22V58M49 22V58M14 34H66M14 46H66"/></svg>',
+      pillow: '<svg viewBox="0 0 80 80"><path d="M18 26Q40 19 62 26Q66 40 62 54Q40 61 18 54Q14 40 18 26Z"/><path d="M28 34L33 39M52 34L47 39"/></svg>',
+      mug: '<svg viewBox="0 0 80 80"><path d="M24 28H54V52C54 59 49 63 39 63C29 63 24 59 24 52Z"/><path d="M54 34H60C65 34 65 48 58 48H54"/></svg>'
+    };
+    const PRODUCTS = [
+      { id: 1, name: 'Свеча «Ночь»', cat: 'Свечи', price: 450, art: 'candle' },
+      { id: 2, name: 'Свеча «Лес»', cat: 'Свечи', price: 520, art: 'candle' },
+      { id: 3, name: 'Ваза «Дюна»', cat: 'Декор', price: 1200, art: 'vase' },
+      { id: 4, name: 'Лампа «Луна»', cat: 'Декор', price: 2400, art: 'lamp' },
+      { id: 5, name: 'Плед «Туман»', cat: 'Текстиль', price: 2900, art: 'plaid' },
+      { id: 6, name: 'Подушка «Лён»', cat: 'Текстиль', price: 980, art: 'pillow' }
+    ];
+    const rub = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+    /* ---- 1. Shop ---- */
+    function demoSite(root) {
+      const cart = {}; let cat = 'Все'; let done = false;
+      const cats = ['Все', 'Свечи', 'Декор', 'Текстиль'];
+      function totals() {
+        let n = 0, sum = 0;
+        for (const p of PRODUCTS) { const q = cart[p.id] || 0; n += q; sum += q * p.price; }
+        return { n, sum };
+      }
+      function draw() {
+        const t = totals();
+        const list = PRODUCTS.filter((p) => cat === 'Все' || p.cat === cat);
+        root.innerHTML = `
+          <div class="d-browser">
+            <div class="d-bar"><b></b><b></b><b></b><span class="d-url">lumen-shop.ru</span></div>
+            <div class="d-shop-top"><span class="d-logo">lumen</span><span class="d-cartbtn">Корзина · ${t.n}</span></div>
+            <div class="d-chips">${cats.map((c) => `<button class="d-chip ${c === cat ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>
+            <div class="d-grid">${list.map((p, i) => {
+              const q = cart[p.id] || 0;
+              return `<div class="d-prod" style="animation-delay:${i * 50}ms">
+                <div class="d-art">${ART[p.art]}</div>
+                <div class="d-pinfo"><div class="d-pname">${p.name}</div><div class="d-pcat">${p.cat}</div>
+                <div class="d-prow"><span class="d-price">${rub(p.price)}</span>
+                ${q ? `<span class="d-step"><button data-dec="${p.id}">−</button><span>${q}</span><button data-inc="${p.id}">+</button></span>` : `<button class="d-add" data-inc="${p.id}">В корзину</button>`}
+                </div></div></div>`;
+            }).join('')}</div>
+            <div class="d-checkout"><span>${done ? 'Заказ оформлен — спасибо! 🎉' : t.n ? `Товаров: <b>${t.n}</b> · Итого: <b>${rub(t.sum)}</b>` : 'Добавьте что-нибудь в корзину'}</span>
+              <button data-order ${t.n ? '' : 'disabled'}>${done ? 'Ещё раз' : 'Оформить'}</button></div>
+          </div>`;
+      }
+      root.onclick = (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.cat) cat = b.dataset.cat;
+        else if (b.dataset.inc) { cart[b.dataset.inc] = (cart[b.dataset.inc] || 0) + 1; done = false; }
+        else if (b.dataset.dec) { cart[b.dataset.dec] = Math.max(0, (cart[b.dataset.dec] || 0) - 1); }
+        else if (b.hasAttribute('data-order')) {
+          if (done) { for (const k in cart) delete cart[k]; done = false; } else done = true;
+        }
+        draw();
+      };
+      root.style.width = '100%';
+      draw();
+    }
+
+    /* ---- 2. Mini App: habit tracker ---- */
+    function demoApp(root) {
+      const habits = [{ t: 'Вода 2 литра', d: true }, { t: 'Зарядка 10 минут', d: false }, { t: 'Чтение 20 минут', d: false }, { t: 'Сон до 23:00', d: false }];
+      const week = [{ d: 'Пн', v: 75 }, { d: 'Вт', v: 100 }, { d: 'Ср', v: 50 }, { d: 'Чт', v: 75 }, { d: 'Пт', v: 100 }, { d: 'Сб', v: 25 }];
+      let tab = 'today'; let toastT;
+      const pct = () => Math.round(habits.filter((h) => h.d).length / habits.length * 100);
+      function draw(animate) {
+        const p = pct(); const C = 2 * Math.PI * 50;
+        let body = '';
+        if (tab === 'today') {
+          body = `<div class="d-ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p / 100)}"/></svg><div>${p}%<small>выполнено</small></div></div>`
+            + habits.map((h, i) => `<button class="d-habit ${h.d ? 'done' : ''}" data-h="${i}"><span class="box">✓</span><span class="t">${h.t}</span></button>`).join('');
+        } else {
+          const all = week.concat([{ d: 'Вс', v: p, today: true }]);
+          body = `<div style="font-size:13px;font-weight:700;color:#fff;margin-top:6px">Эта неделя</div>
+            <div class="d-bars">${all.map((x) => `<div class="${x.today ? 'today' : ''}"><i style="height:${Math.max(6, x.v * 1.4)}px"></i>${x.d}</div>`).join('')}</div>
+            <p class="d-note">Сегодня выполнено ${p}%. Отмечайте привычки во вкладке «Сегодня» — столбик обновится сам.</p>`;
+        }
+        root.innerHTML = `<div class="d-phone">
+          <div class="d-ptop"><span>✕</span><span style="text-align:center">Habits<small>мини-приложение</small></span><span>⋯</span></div>
+          <div class="d-pbody">${body}</div>
+          ${tab === 'today' ? '<button class="d-main" data-save>Сохранить день</button>' : ''}
+          <div class="d-tabs"><button class="${tab === 'today' ? 'on' : ''}" data-tab="today">Сегодня</button><button class="${tab === 'week' ? 'on' : ''}" data-tab="week">Неделя</button></div>
+          <div class="d-toast" id="d-toast">Сохранено ✓</div></div>`;
+      }
+      root.onclick = (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.h) { habits[b.dataset.h].d = !habits[b.dataset.h].d; draw(); }
+        else if (b.dataset.tab) { tab = b.dataset.tab; draw(); }
+        else if (b.hasAttribute('data-save')) {
+          const t = document.getElementById('d-toast'); t.classList.add('show');
+          clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1500);
+        }
+      };
+      draw();
+    }
+
+    /* ---- 3. Telegram bot ---- */
+    function demoBot(root) {
+      let chat, inputEl, sendEl, data, step, busy;
+      function scroll() { const b = root.querySelector('.d-pbody'); b.scrollTop = b.scrollHeight; }
+      function say(who, text) { const m = document.createElement('div'); m.className = 'd-msg ' + who; m.textContent = text; chat.appendChild(m); scroll(); }
+      function buttons(list) {
+        const w = document.createElement('div'); w.className = 'd-inline';
+        list.forEach((t) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => pick(t, w); w.appendChild(b); });
+        chat.appendChild(w); scroll();
+      }
+      function bot(text, btns, cb) {
+        busy = true;
+        const ty = document.createElement('div'); ty.className = 'd-typing'; ty.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(ty); scroll();
+        setTimeout(() => { ty.remove(); say('bot', text); if (btns) buttons(btns); busy = false; if (cb) cb(); }, 750);
+      }
+      function setInput(on) { inputEl.disabled = !on; sendEl.disabled = !on; inputEl.placeholder = on ? '@username' : 'Выберите кнопку выше'; if (on) inputEl.focus({ preventScroll: true }); }
+      function pick(t, w) {
+        if (busy) return;
+        w.classList.add('used'); say('me', t);
+        if (t === 'Начать заново') return start();
+        if (step === 0) { data.service = t; step = 1; bot(`Принято: ${t}. Какой у вас бюджет?`, ['до 1500 ₽', '1500–3000 ₽', 'больше 3000 ₽']); }
+        else if (step === 1) { data.budget = t; step = 2; bot('Отлично! Оставьте ваш ник в Telegram — напишите его сообщением.', null, () => setInput(true)); }
+      }
+      function send() {
+        const v = inputEl.value.trim(); if (!v || busy || step !== 2) return;
+        inputEl.value = ''; setInput(false); say('me', v); step = 3;
+        const n = 1000 + Math.floor(Math.random() * 9000);
+        bot(`Готово ✅ Заявка №${n} принята.\n${data.service} · ${data.budget}\nСвяжусь с вами: ${v}`, ['Начать заново']);
+      }
+      function start() {
+        chat.innerHTML = ''; data = {}; step = 0; setInput(false);
+        bot('Привет! Я бот для приёма заявок AlwaysStudio. Что хотите заказать?', ['Сайт', 'Mini App', 'Telegram-бот']);
+      }
+      root.innerHTML = `<div class="d-phone">
+        <div class="d-ptop"><span style="display:flex;align-items:center"><span class="d-ava">A</span><span>Studio Bot<small>бот · онлайн</small></span></span><span>⋯</span></div>
+        <div class="d-pbody"><div class="d-chat" id="d-chat"></div></div>
+        <div class="d-input"><input id="d-in" type="text" autocomplete="off" disabled placeholder="Выберите кнопку выше" /><button id="d-send" disabled aria-label="Отправить">↑</button></div></div>`;
+      chat = root.querySelector('#d-chat'); inputEl = root.querySelector('#d-in'); sendEl = root.querySelector('#d-send');
+      chat.style.whiteSpace = 'pre-line';
+      sendEl.onclick = send;
+      inputEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+      root.onclick = null;
+      start();
+    }
+
+    const DEMOS = {
+      site: { title: 'Сайты и витрины', sub: 'Попробуйте: фильтры, корзина, оформление', preset: 'Витрина / магазин', run: demoSite },
+      app: { title: 'Telegram Mini App', sub: 'Попробуйте: отмечайте привычки и листайте вкладки', preset: 'Telegram Mini App', run: demoApp },
+      bot: { title: 'Telegram-бот', sub: 'Попробуйте: нажимайте кнопки и оставьте «заявку»', preset: 'Telegram-бот', run: demoBot }
+    };
+
+    function openDemo(key) {
+      const d = DEMOS[key]; if (!d) return;
+      demoTitle.textContent = d.title; demoSub.textContent = d.sub; demoPreset = d.preset;
+      demoBody.innerHTML = ''; const holder = document.createElement('div'); holder.style.width = key === 'site' ? '100%' : 'auto';
+      demoBody.appendChild(holder); d.run(holder);
+      demoBackdrop.classList.add('open'); demoBackdrop.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function closeDemo() {
+      demoBackdrop.classList.remove('open'); demoBackdrop.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = ''; demoBody.innerHTML = '';
+    }
+    document.querySelectorAll('[data-demo]').forEach((el) => el.addEventListener('click', () => openDemo(el.dataset.demo)));
+    document.getElementById('demo-close').addEventListener('click', closeDemo);
+    demoBackdrop.addEventListener('click', (e) => { if (e.target === demoBackdrop) closeDemo(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDemo(); });
+    document.getElementById('demo-order').addEventListener('click', () => {
+      const preset = demoPreset; closeDemo();
+      if (Array.from(typeSelect.options).some((o) => o.value === preset)) typeSelect.value = preset;
+      backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); msgInput.focus();
+    });
   </script>
 </body>
 </html>
