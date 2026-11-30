@@ -1,734 +1,760 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AlwaysStudio — by alwayssow</title>
-  <meta name="description" content="AlwaysStudio by alwayssow — сайты, Telegram Mini Apps и боты. Визуал и логика, которые вырастают из идей, а не из шаблона." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #050508;
-      --cream: #f1ece0;
-      --text: #f5f6f8;
-      --text-secondary: #8d8e98;
-      --text-muted: #6b6c76;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.22);
-      --wide: 'Unbounded', 'Montserrat', sans-serif;
-      --body: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--body); }
-    body { background: var(--bg); min-height: 100vh; overflow-x: clip; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 8vw, 64px); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlwaysStudio — by alwayssow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060609'/%3E%3Cg fill='%23f2f0e9'%3E%3Cellipse cx='32' cy='18' rx='7' ry='13'/%3E%3Cellipse cx='32' cy='18' rx='7' ry='13' transform='rotate(72 32 32)'/%3E%3Cellipse cx='32' cy='18' rx='7' ry='13' transform='rotate(144 32 32)'/%3E%3Cellipse cx='32' cy='18' rx='7' ry='13' transform='rotate(216 32 32)'/%3E%3Cellipse cx='32' cy='18' rx='7' ry='13' transform='rotate(288 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060609;
+  --ink:#f2f0e9;
+  --muted:#98968e;
+  --soft:#b9b7af;
+  --line:rgba(255,255,255,.09);
+  --cream:#f1ede1;
+  --cream-ink:#15150f;
+  --card:rgba(255,255,255,.03);
+  --display:'Comfortaa',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.5;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(241,237,225,.25)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0a0a10}
+::-webkit-scrollbar-thumb{background:#4a4844;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#6a6862}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
 
-    /* Header */
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 47px; z-index: 40;
-      display: flex; align-items: center;
-      background: rgba(5, 5, 8, 0.55);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top);
-    }
-    .topbar-inner { width: 100%; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand-by { font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: rgba(245,246,248,.92); white-space: nowrap; }
-    .topbar-right { display: flex; align-items: center; gap: 30px; }
-    .top-nav { display: flex; align-items: center; gap: 30px; }
-    .top-nav a { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(212,212,216,.8); transition: color .2s; }
-    .top-nav a:hover { color: #fff; }
-    .top-cta {
-      padding: 8px 17px; border-radius: 999px; background: var(--cream); color: #0b0c0e;
-      font-size: 11px; font-weight: 700; white-space: nowrap; transition: transform .2s, background .2s;
-    }
-    .top-cta:hover { background: #fff; transform: translateY(-1px); }
+/* ---------- фоновый паттерн из цветов ---------- */
+#bgPattern{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
 
-    #meadow-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+/* ---------- шапка ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(6,6,10,.72);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom-color:var(--line);
+}
+.logo{
+  font-family:var(--display);font-weight:700;font-size:15px;
+  -webkit-text-stroke:.03em currentColor;
+  text-decoration:none;letter-spacing:.01em;
+}
+nav{display:flex;gap:30px}
+nav a{
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--soft);text-decoration:none;transition:color .25s;
+}
+nav a:hover{color:var(--ink)}
+.btn-cream{
+  background:var(--cream);color:var(--cream-ink);border:none;border-radius:999px;
+  padding:12px 26px;font-size:14px;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
+.btn-cream:hover{background:#fffdf6;transform:translateY(-1px);box-shadow:0 8px 26px rgba(241,237,225,.16)}
+header .btn-cream{padding:10px 22px;font-size:13px}
 
-    /* 3D white wide headings */
-    .emboss {
-      color: #fff;
-      text-shadow:
-        0 .014em 0 #e4e4e8, 0 .028em 0 #cfcfd5, 0 .042em 0 #b3b3bb,
-        0 .056em 0 #92929c, 0 .07em 0 #6d6d78,
-        0 .14em .2em rgba(0,0,0,.65), 0 .06em .5em rgba(0,0,0,.5);
-    }
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+#field{position:absolute;inset:0;z-index:0}
+.hero::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;
+  background:linear-gradient(transparent,var(--bg));pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:90px 20px 60px}
+.hero-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(46px,10vw,128px);line-height:1.02;letter-spacing:-.02em;
+  -webkit-text-stroke:.04em currentColor;
+  color:#f4f2ec;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 14px 44px rgba(0,0,0,.6);
+  margin-bottom:26px;
+}
+.hero-sub{color:var(--soft);font-size:15px;line-height:1.75}
+.scroll-dot{
+  margin:44px auto 0;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.38);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  transition:background .3s,color .3s,border-color .3s,transform .3s;
+}
+.scroll-dot:hover{background:var(--cream);color:var(--cream-ink);border-color:var(--cream);transform:translateY(3px)}
+.scroll-dot svg{width:16px;height:16px}
 
-    /* Hero */
-    .hero { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px 120px; }
-    .hero-box { max-width: 1000px; margin: 0 auto; }
-    .hero-h1 {
-      font-family: var(--wide); font-weight: 900;
-      font-size: clamp(40px, 8.4vw, 118px); letter-spacing: -0.055em; line-height: 1;
-      opacity: 0; transform: translateY(18px) scale(.985);
-      animation: heroReveal .9s cubic-bezier(.22,1,.36,1) .08s forwards;
-    }
-    .hero-lead {
-      margin: 26px auto 0; max-width: 440px;
-      font-size: clamp(12px, 1.3vw, 14px); font-weight: 500; color: rgba(245,246,248,.9); line-height: 1.5;
-      text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.9);
-      opacity: 0; transform: translateY(14px);
-      animation: heroReveal .9s cubic-bezier(.22,1,.36,1) .22s forwards;
-    }
-    .hero-arrow {
-      margin: 24px auto 0; width: 38px; height: 38px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.55); background: rgba(5,5,8,.35);
-      display: inline-flex; align-items: center; justify-content: center; color: #fff; opacity: 0;
-      animation: heroReveal .9s cubic-bezier(.22,1,.36,1) .35s forwards, arrowBob 2.8s ease-in-out 1.3s infinite;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .hero-arrow:hover { background: var(--cream); color: #0b0c0e; border-color: var(--cream); }
-    @keyframes heroReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes arrowBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+/* ---------- секции ---------- */
+.section{max-width:1200px;margin:0 auto;padding:110px 24px}
+.section-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(40px,6.5vw,88px);line-height:1.05;letter-spacing:-.01em;
+  -webkit-text-stroke:.04em currentColor;
+}
+.center{text-align:center}
 
-    /* Sections */
-    .page-section { position: relative; z-index: 2; padding: clamp(84px, 11vw, 128px) 0; }
-    .big-heading {
-      font-family: var(--wide); font-weight: 900; letter-spacing: -0.05em; line-height: 1.02;
-      opacity: 0; transform: translateY(26px); filter: blur(5px);
-      transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1), filter .75s cubic-bezier(.22,1,.36,1);
-    }
-    .big-heading.shown { opacity: 1; transform: none; filter: none; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); transition-delay: var(--delay, 0ms); }
-    .reveal.shown { opacity: 1; transform: none; }
+/* ---------- работы ---------- */
+#works .section-title{margin-bottom:58px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:18px 18px 24px;
+  transition:border-color .3s,background .3s,transform .3s;
+}
+.card:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);transform:translateY(-3px)}
+.card-preview{position:relative;height:200px;margin-bottom:18px}
+.shot{
+  position:absolute;left:50%;top:50%;width:158px;height:112px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;
+}
+.shot-l{transform:translate(-118%,-52%) rotate(-9deg);filter:brightness(.72);z-index:1}
+.shot-r{transform:translate(18%,-52%) rotate(9deg);filter:brightness(.72);z-index:1}
+.shot-c{transform:translate(-50%,-50%);z-index:2}
+.card:hover .shot-l{transform:translate(-132%,-54%) rotate(-13deg);filter:brightness(.85)}
+.card:hover .shot-r{transform:translate(32%,-54%) rotate(13deg);filter:brightness(.85)}
+.card:hover .shot-c{transform:translate(-50%,-52%) scale(1.05)}
+.sk{height:5px;border-radius:3px;background:rgba(255,255,255,.15);flex:none}
+.w40{width:40%}.w45{width:45%}.w55{width:55%}.w60{width:60%}.w70{width:70%}.w80{width:80%}
+.neon{font-family:var(--display);font-weight:700;font-size:13px;color:#cdbcff;text-shadow:0 0 14px rgba(139,92,246,.95);white-space:nowrap}
+.n-pink{color:#ffc9e8;text-shadow:0 0 14px rgba(244,114,182,.9)}
+.s-site{background:linear-gradient(140deg,#191031,#0d0a1a)}
+.s-chip{width:46px;height:14px;border-radius:7px;background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.45);margin-top:3px}
+.s-app{background:linear-gradient(140deg,#141227,#0c0b18)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{width:36px;height:25px;border-radius:6px;background:rgba(139,123,255,.14);border:1px solid rgba(139,123,255,.35)}
+.app-ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#9d8bff,#5b46d6);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;color:#fff;box-shadow:0 0 22px rgba(139,123,255,.55)}
+.pill{height:9px;border-radius:5px;background:rgba(255,255,255,.13)}
+.row{display:flex;align-items:center;gap:7px;width:78%}
+.row i{width:8px;height:8px;border-radius:50%;background:#8b7bff;flex:none}
+.row .sk{flex:1;width:auto}
+.s-bot{background:linear-gradient(140deg,#101a26,#0b0d16)}
+.menu-btn{width:80%;height:12px;border-radius:6px;background:rgba(90,167,255,.1);border:1px solid rgba(90,167,255,.4)}
+.bub-l{width:72%;height:14px;border-radius:8px;background:#262637;align-self:flex-start}
+.bub-r{width:55%;height:14px;border-radius:8px;background:#3f7fd9;align-self:flex-end}
+.inline-btn{width:62%;height:12px;border-radius:6px;border:1px solid rgba(106,183,255,.5)}
+.rainbow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700;font-size:10px;letter-spacing:.06em;line-height:1.3}
+.card-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.card-name{
+  font-family:var(--display);font-weight:700;font-size:20px;
+  -webkit-text-stroke:.025em currentColor;margin-bottom:9px;
+}
+.card-desc{font-size:13.5px;color:#a5a39b;line-height:1.6;padding-right:46px}
+.card-arrow{
+  position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.card-arrow:hover{background:var(--cream);color:var(--cream-ink);border-color:var(--cream)}
+.card-arrow svg{width:15px;height:15px}
 
-    /* Works */
-    #works { padding-top: clamp(96px, 12vw, 140px); }
-    .works-title { text-align: center; font-size: clamp(34px, 6.8vw, 88px); margin-bottom: clamp(34px, 5vw, 60px); }
-    .works-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .work-panel {
-      position: relative; cursor: pointer; overflow: hidden;
-      background: #050506;
-      border: 1px solid rgba(255,255,255,.1); border-radius: 14px;
-      transition: border-color .25s, background .25s;
-    }
-    .work-panel:hover { border-color: var(--border-strong); background: #0a0a0c; }
-    .preview-stack {
-      position: relative; height: 190px; overflow: hidden;
-      background: radial-gradient(120% 100% at 50% 0%, #101013 0%, #000 70%);
-      border-bottom: 1px solid var(--border);
-    }
-    .preview-tile {
-      position: absolute; top: 50%; width: 31%; height: 62%;
-      border-radius: 9px; border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 14px 30px rgba(0,0,0,.85);
-      padding: 9px 8px; gap: 6px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform .4s cubic-bezier(.22,1,.36,1), border-color .25s;
-    }
-    .preview-tile.t1 { left: 4%;  z-index: 1; background: linear-gradient(155deg, #1b1b20 0%, #060607 100%); transform: translateY(-46%) rotate(-4deg); }
-    .preview-tile.t3 { right: 4%; z-index: 1; background: linear-gradient(155deg, #1b1b20 0%, #060607 100%); transform: translateY(-46%) rotate(4deg); }
-    .preview-tile.t2 { left: 50%; width: 34%; height: 68%; z-index: 3; background: linear-gradient(155deg, #2a2a31 0%, #0a0a0c 100%); border-color: rgba(255,255,255,.28); transform: translate(-50%, -52%); }
-    .work-panel:hover .t1 { transform: translateY(-48%) rotate(-6deg); border-color: rgba(255,255,255,.25); }
-    .work-panel:hover .t3 { transform: translateY(-48%) rotate(6deg); border-color: rgba(255,255,255,.25); }
-    .work-panel:hover .t2 { transform: translate(-50%, -58%) scale(1.04); border-color: rgba(255,255,255,.5); }
-    .tile-badge { font-size: 7.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); line-height: 1.2; overflow-wrap: anywhere; }
-    .tile-title { font-family: var(--body); font-size: 11px; font-weight: 800; color: #fff; line-height: 1.2; overflow-wrap: anywhere; }
-    .tile-bar { height: 3px; width: 52%; border-radius: 99px; background: rgba(255,255,255,.26); flex: none; }
-    .work-body { padding: 18px 20px 22px; min-height: 156px; position: relative; background: #050506; }
-    .work-category { font-size: 10px; font-weight: 500; color: var(--text-muted); margin-bottom: 7px; }
-    .work-name { font-family: var(--wide); font-size: clamp(16px, 1.9vw, 20px); font-weight: 700; letter-spacing: -.03em; color: #fff; margin-bottom: 8px; }
-    .work-text { font-size: 12px; font-weight: 500; color: var(--text-secondary); line-height: 1.55; padding-right: 44px; }
-    .work-go {
-      position: absolute; right: 18px; bottom: 20px; width: 31px; height: 31px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.5); display: inline-flex; align-items: center; justify-content: center;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .work-panel:hover .work-go { background: var(--cream); color: #0b0c0e; border-color: var(--cream); }
+/* ---------- цены ---------- */
+.pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:44px;margin-bottom:44px}
+.pricing-head p{max-width:340px;color:var(--muted);font-size:14px;line-height:1.65;padding-bottom:8px}
+.price-list{border-top:1px solid var(--line)}
+.price-row{
+  display:grid;grid-template-columns:250px 1fr 150px 110px;gap:24px;align-items:center;
+  padding:27px 14px;border-bottom:1px solid var(--line);
+  transition:background .25s;
+}
+.price-row:hover{background:rgba(255,255,255,.045)}
+.p-name{
+  font-family:var(--display);font-weight:700;font-size:19px;
+  -webkit-text-stroke:.03em currentColor;text-transform:lowercase;letter-spacing:0;
+}
+.p-desc{font-size:13.5px;color:var(--muted);line-height:1.55}
+.p-price{font-size:15px;font-weight:600;white-space:nowrap}
+.p-link{
+  justify-self:end;background:none;border:none;color:#cfcdc5;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;padding:6px 0;transition:color .25s;
+}
+.p-link span{transition:transform .25s;display:inline-block}
+.p-link:hover{color:var(--cream)}
+.p-link:hover span{transform:translateX(4px)}
 
-    /* Pricing */
-    #pricing { padding-top: clamp(60px, 8vw, 100px); }
-    .pricing-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
-    .pricing-title { color: var(--cream); font-size: clamp(30px, 4.8vw, 62px); text-transform: uppercase; letter-spacing: -.045em; }
-    .pricing-hint { max-width: 250px; font-size: 12px; font-weight: 500; color: var(--text-secondary); line-height: 1.55; }
-    .price-rows { border-top: 1px solid var(--border); }
-    .price-line {
-      display: grid; grid-template-columns: 260px 1fr auto 100px; align-items: center; gap: 26px;
-      padding: 0 6px; min-height: 68px; border-bottom: 1px solid var(--border);
-      transition: background .2s, padding-left .22s;
-    }
-    .price-line:hover { background: rgba(255,255,255,.035); padding-left: 16px; }
-    .price-label { font-family: var(--wide); font-size: clamp(15px, 1.85vw, 19px); font-weight: 800; letter-spacing: -.045em; color: #fff; }
-    .price-about { font-size: 11.5px; font-weight: 500; color: var(--text-secondary); line-height: 1.5; padding: 14px 0; }
-    .price-tag { font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; text-align: right; min-width: 90px; }
-    .price-link { font-size: 11px; font-weight: 600; color: #e7e7ec; white-space: nowrap; text-align: right; transition: transform .2s; }
-    .price-line:hover .price-link { transform: translateX(3px); }
+/* ---------- как работаю ---------- */
+#process .section-title{margin-bottom:64px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.step{border-top:1px solid rgba(255,255,255,.2);padding-top:26px}
+.step-num{
+  font-family:var(--display);font-weight:700;font-size:54px;line-height:1;
+  -webkit-text-stroke:.05em currentColor;margin-bottom:20px;
+}
+.step-title{font-size:15.5px;font-weight:600;margin-bottom:10px}
+.step-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.ticks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:58px;font-size:12.5px;color:#8f8d85}
+.ticks b{color:#6f6d66;font-weight:400;margin-right:8px}
 
-    /* Process */
-    #process { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(50px, 6vw, 72px); }
-    .process-title { color: var(--cream); font-size: clamp(30px, 4.8vw, 62px); letter-spacing: -.045em; margin-bottom: 44px; }
-    .process-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
-    .process-step { border-top: 1px solid var(--border-strong); padding-top: 16px; transition: border-color .25s; }
-    .process-step:hover { border-top-color: #fff; }
-    .step-code { font-family: var(--wide); font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.04em; color: #fff; margin-bottom: 14px; }
-    .step-heading { font-family: var(--wide); font-size: 12px; font-weight: 600; letter-spacing: -.02em; color: #fff; margin-bottom: 9px; }
-    .step-copy { font-size: 11.5px; font-weight: 500; color: var(--text-secondary); line-height: 1.55; }
-    .process-tags { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 10px; font-weight: 500; color: var(--text-secondary); }
-    .process-tags span::before { content: "✿"; margin-right: 6px; color: #fff; }
+/* ---------- CTA ---------- */
+.cta{text-align:center;padding:150px 24px 130px;max-width:1200px;margin:0 auto}
+.cta-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(52px,9.5vw,124px);line-height:1.02;letter-spacing:-.02em;
+  -webkit-text-stroke:.04em currentColor;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 14px 44px rgba(0,0,0,.55);
+}
+.cta p{color:var(--muted);font-size:15px;margin:24px 0 38px}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
 
-    /* CTA */
-    #contact { border-top: 1px solid var(--border); padding: clamp(90px, 12vw, 150px) 0 clamp(80px, 10vw, 120px); }
-    .cta-center { text-align: center; }
-    .cta-title { font-size: clamp(40px, 8.4vw, 112px); letter-spacing: -.055em; line-height: 1; margin-bottom: 22px; color: #fff; }
-    .cta-title .c { color: var(--cream); }
-    .cta-desc { margin: 0 auto 26px; max-width: 440px; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
-    .cta-group { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .pill-btn-light, .pill-btn-dark {
-      padding: 14px 22px; border-radius: 999px; background: var(--cream); color: #0b0c0e;
-      font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35);
-      transition: transform .2s, background .2s;
-    }
-    .pill-btn-dark { background: #e3ddd0; }
-    .pill-btn-light:hover, .pill-btn-dark:hover { background: #fff; transform: translateY(-2px); }
+footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;font-size:12px;color:#77756e}
 
-    .footer-bar { position: relative; z-index: 2; border-top: 1px solid var(--border); padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); text-align: center; font-size: 10px; font-weight: 500; color: var(--text-muted); }
+/* ---------- модалка ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(4,4,8,.72);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal{
+  position:relative;width:min(480px,100%);background:#0d0d13;
+  border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:28px;
+  transform:translateY(14px) scale(.98);transition:transform .3s;
+}
+.modal-backdrop.open .modal{transform:none}
+.modal h3{font-family:var(--display);font-weight:700;font-size:20px;-webkit-text-stroke:.02em currentColor;margin-bottom:6px}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  background:none;border:1px solid var(--line);color:var(--muted);font-size:16px;line-height:1;
+  transition:color .25s,border-color .25s;
+}
+.modal-close:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.modal label{display:block;font-size:12px;color:var(--muted);margin:16px 0 7px}
+.modal select,.modal textarea{
+  width:100%;background:#14141c;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:var(--ink);font-size:14px;font-family:var(--body);
+  transition:border-color .25s;
+}
+.modal select{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2398968e' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+.modal textarea{resize:vertical;min-height:96px}
+.modal select:focus,.modal textarea:focus{outline:none;border-color:rgba(255,255,255,.32)}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.modal-actions .btn-cream{flex:1;justify-content:center}
+.btn-ghost{
+  background:none;border:1px solid var(--line);border-radius:999px;
+  padding:12px 22px;color:var(--ink);font-size:14px;font-weight:500;
+  transition:background .25s,border-color .25s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}
 
-    /* Modal */
-    .dialog-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.76); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .dialog-backdrop.open { display: flex; }
-    .dialog-box { width: 100%; max-width: 430px; background: #101218; border: 1px solid var(--border-strong); border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.85); }
-    .dialog-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .dialog-top h3 { font-family: var(--wide); font-size: 15px; font-weight: 700; letter-spacing: -.03em; color: #fff; }
-    .dialog-close { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); font-size: 16px; }
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
-    .input-group select, .input-group textarea { width: 100%; border-radius: 11px; border: 1px solid var(--border); background: #08090d; color: #fff; font-family: inherit; font-size: 14px; padding: 10px 12px; outline: none; }
-    .dialog-actions { display: flex; gap: 10px; margin-top: 16px; }
-    .dialog-actions .pill-btn-light, .dialog-actions .pill-btn-dark { flex: 1; text-align: center; box-shadow: none; }
+/* ---------- тост ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:120;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--cream);color:var(--cream-ink);
+  padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .works-row { grid-template-columns: 1fr; gap: 10px; }
-      .process-cols { grid-template-columns: repeat(2, 1fr); gap: 28px; }
-      .price-line { grid-template-columns: 200px 1fr auto 90px; gap: 16px; }
-    }
-    @media (max-width: 680px) {
-      .topbar-inner { padding: 0 18px; }
-      .top-nav { display: none; }
-      .hero { padding: 60px 16px 110px; }
-      .pricing-head { flex-direction: column; align-items: flex-start; gap: 14px; }
-      .price-line {
-        grid-template-columns: 1fr auto; grid-template-areas: "title price" "desc desc" "link link";
-        gap: 4px 12px; padding: 16px 4px; min-height: 0;
-      }
-      .price-label { grid-area: title; }
-      .price-tag { grid-area: price; }
-      .price-about { grid-area: desc; padding: 4px 0; }
-      .price-link { grid-area: link; justify-self: start; text-align: left; margin-top: 4px; }
-      .process-cols { grid-template-columns: 1fr; gap: 24px; }
-      .cta-group { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
-    }
-  </style>
+/* ---------- появление ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cards .card:nth-child(2),.steps .step:nth-child(2){transition-delay:.1s}
+.cards .card:nth-child(3),.steps .step:nth-child(3){transition-delay:.2s}
+.steps .step:nth-child(4){transition-delay:.3s}
+
+/* ---------- адаптив ---------- */
+@media (max-width:980px){
+  .cards{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .price-row{grid-template-columns:1fr auto;grid-template-areas:"name price" "desc link";gap:8px 18px;padding:22px 8px}
+  .p-name{grid-area:name}.p-price{grid-area:price;justify-self:end}
+  .p-desc{grid-area:desc}.p-link{grid-area:link}
+  .pricing-head{flex-direction:column;align-items:flex-start;gap:18px}
+}
+@media (max-width:760px){
+  nav{display:none}
+  header{padding:12px 18px}
+  .section{padding:80px 18px}
+  .cta{padding:110px 18px 90px}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .hero-sub br{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
 <body>
-  <canvas id="meadow-canvas"></canvas>
 
-  <header class="topbar" id="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand-by">by alwayssow</a>
-      <div class="topbar-right">
-        <nav class="top-nav">
-          <a href="#works">РАБОТЫ</a>
-          <a href="#pricing">ЦЕНЫ</a>
-          <a href="#process">КАК РАБОТАЮ</a>
-        </nav>
-        <button type="button" class="top-cta" data-preset="Обсудить проект">Написать</button>
+<canvas id="bgPattern"></canvas>
+
+<header id="header">
+  <a class="logo" href="#top">alwaysstudio</a>
+  <nav>
+    <a href="#works">Работы</a>
+    <a href="#pricing">Цены</a>
+    <a href="#process">Как работаю</a>
+  </nav>
+  <button class="btn-cream" data-open-modal>Написать</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="field"></canvas>
+    <div class="hero-inner">
+      <h1 class="hero-title">always studio</h1>
+      <p class="hero-sub">Сайты, Telegram Mini Apps и боты, которые я создаю под задачу.<br>Вырастают из идей, а не из шаблона.</p>
+      <a class="scroll-dot" href="#works" aria-label="Листай вниз">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- РАБОТЫ -->
+  <section class="section" id="works">
+    <h2 class="section-title center reveal">мои работы</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-preview">
+          <div class="shot shot-l s-site"><div class="sk w55"></div><div class="sk w80"></div><div class="sk w70"></div><div class="s-chip"></div></div>
+          <div class="shot shot-r s-site"><span class="neon n-pink">always</span><div class="sk w60"></div><div class="sk w40"></div></div>
+          <div class="shot shot-c s-site"><span class="neon">AlwaysStudio</span><div class="sk w70"></div><div class="sk w45"></div></div>
+        </div>
+        <div class="card-meta">сайты · быстрый запуск</div>
+        <h3 class="card-name">Сайты и витрины</h3>
+        <p class="card-desc">Лендинги, сайты-визитки и магазины с аккуратной вёрсткой, адаптацией под телефон и быстрой загрузкой.</p>
+        <button class="card-arrow" data-open-modal data-format="Сайт-визитка — 1000 ₽" aria-label="Обсудить сайт">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-preview">
+          <div class="shot shot-l s-app"><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></div>
+          <div class="shot shot-r s-app"><div class="row"><i></i><div class="sk"></div></div><div class="row"><i></i><div class="sk"></div></div><div class="row"><i></i><div class="sk"></div></div></div>
+          <div class="shot shot-c s-app"><div class="app-ic">A</div><div class="pill" style="width:64px"></div><div class="pill" style="width:44px"></div></div>
+        </div>
+        <div class="card-meta">внутри Telegram · без установки</div>
+        <h3 class="card-name">Telegram Mini Apps</h3>
+        <p class="card-desc">Приложения внутри Telegram: витрины, трекеры, каталоги и сервисы с удобным управлением с телефона.</p>
+        <button class="card-arrow" data-open-modal data-format="Telegram Mini App — 1000 ₽" aria-label="Обсудить Mini App">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-preview">
+          <div class="shot shot-l s-bot"><div class="menu-btn"></div><div class="menu-btn"></div><div class="menu-btn"></div></div>
+          <div class="shot shot-r s-bot"><div class="rainbow"><span style="color:#ff5f7a">24/7 ONLINE</span><span style="color:#ffd166">24/7 ONLINE</span><span style="color:#7bd88f">24/7 ONLINE</span><span style="color:#6ab7ff">24/7 ONLINE</span><span style="color:#c792ea">24/7 ONLINE</span></div></div>
+          <div class="shot shot-c s-bot"><div class="bub-l"></div><div class="bub-r"></div><div class="inline-btn"></div></div>
+        </div>
+        <div class="card-meta">автоматизация · API · 24/7</div>
+        <h3 class="card-name">Telegram-боты</h3>
+        <p class="card-desc">Боты для приёма заявок, уведомлений, работы с API и повседневных задач с понятной логикой.</p>
+        <button class="card-arrow" data-open-modal data-format="Telegram-бот — 2000 ₽" aria-label="Обсудить бота">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section class="section" id="pricing">
+    <div class="pricing-head reveal">
+      <h2 class="section-title">сколько стоит</h2>
+      <p>Точная цена зависит от задачи, объёма экранов и логики — напиши, и я подскажу формат и сроки.</p>
+    </div>
+    <div class="price-list reveal">
+      <div class="price-row">
+        <div class="p-name">сайт-визитка</div>
+        <div class="p-desc">Одностраничный сайт с ключевой информацией о проекте, примерами и переходом в связь.</div>
+        <div class="p-price">1000 ₽</div>
+        <button class="p-link" data-open-modal data-format="Сайт-визитка — 1000 ₽">обсудить <span>→</span></button>
+      </div>
+      <div class="price-row">
+        <div class="p-name">витрина / магазин</div>
+        <div class="p-desc">Каталог товаров или услуг с разделами, карточками и оформлением заказа.</div>
+        <div class="p-price">1500 ₽</div>
+        <button class="p-link" data-open-modal data-format="Витрина / магазин — 1500 ₽">обсудить <span>→</span></button>
+      </div>
+      <div class="price-row">
+        <div class="p-name">telegram mini app</div>
+        <div class="p-desc">Приложение внутри Telegram: витрина, каталог или сервис под мобильный экран.</div>
+        <div class="p-price">1000 ₽</div>
+        <button class="p-link" data-open-modal data-format="Telegram Mini App — 1000 ₽">обсудить <span>→</span></button>
+      </div>
+      <div class="price-row">
+        <div class="p-name">telegram-бот</div>
+        <div class="p-desc">Бот с кнопками, сценариями, уведомлениями или внешним API под твою задачу.</div>
+        <div class="p-price">2000 ₽</div>
+        <button class="p-link" data-open-modal data-format="Telegram-бот — 2000 ₽">обсудить <span>→</span></button>
+      </div>
+      <div class="price-row">
+        <div class="p-name">доработка / редизайн</div>
+        <div class="p-desc">Обновим интерфейс, исправим логику, поправим адаптив или добавим новые разделы.</div>
+        <div class="p-price">зависит от работы</div>
+        <button class="p-link" data-open-modal data-format="Доработка / редизайн — зависит от работы">обсудить <span>→</span></button>
+      </div>
+      <div class="price-row">
+        <div class="p-name">своя идея</div>
+        <div class="p-desc">Нестандартный формат, мини-игра, инструмент или связка сайта и бота — опиши задачу.</div>
+        <div class="p-price">по задаче</div>
+        <button class="p-link" data-open-modal data-format="Своя идея — по задаче">написать <span>→</span></button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-box">
-        <h1 class="hero-h1 emboss">AlwaysStudio</h1>
-        <p class="hero-lead">Сайты, Telegram Mini Apps и боты, которые я создаю под задачу.<br />Вырастают из идей, а не из шаблона.</p>
-        <a href="#works" class="hero-arrow" aria-label="Вниз к работам">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M8 3v10M8 13l-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
+  <!-- КАК РАБОТАЮ -->
+  <section class="section" id="process">
+    <h2 class="section-title reveal">как я работаю</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Заявка</div>
+        <p class="step-desc">Пишешь в Telegram, что нужно сделать, для какой цели и какие примеры нравятся.</p>
       </div>
-    </section>
-
-    <section class="page-section" id="works">
-      <div class="container">
-        <h2 class="big-heading emboss works-title">мои работы</h2>
-        <div class="works-row">
-          <article class="work-panel reveal" style="--delay: 0ms;" data-preset="Сайт-визитка">
-            <div class="preview-stack">
-              <div class="preview-tile t1"><span class="tile-badge">Визитка</span><span class="tile-title">Ссылки и кейсы</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t3"><span class="tile-badge">Витрина</span><span class="tile-title">Каталог товаров</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t2"><span class="tile-badge">Веб-сайт</span><span class="tile-title">Лендинг и заявки</span><span class="tile-bar"></span></div>
-            </div>
-            <div class="work-body">
-              <div class="work-category">Сайты • быстрый запуск</div>
-              <h3 class="work-name">Сайты и витрины</h3>
-              <p class="work-text">Лендинги, сайты-визитки и магазины с аккуратной вёрсткой, адаптацией под телефон и быстрой загрузкой.</p>
-              <span class="work-go"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </article>
-
-          <article class="work-panel reveal" style="--delay: 100ms;" data-preset="Telegram Mini App">
-            <div class="preview-stack">
-              <div class="preview-tile t1"><span class="tile-badge">Telegram</span><span class="tile-title">Мобильный UX</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t3"><span class="tile-badge">Модули</span><span class="tile-title">Карточки и шаги</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t2"><span class="tile-badge">Mini App</span><span class="tile-title">Главный экран</span><span class="tile-bar"></span></div>
-            </div>
-            <div class="work-body">
-              <div class="work-category">Внутри Telegram • без установки</div>
-              <h3 class="work-name">Telegram Mini Apps</h3>
-              <p class="work-text">Приложения внутри Telegram: витрины, трекеры, каталоги и сервисы с удобным управлением с телефона.</p>
-              <span class="work-go"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </article>
-
-          <article class="work-panel reveal" style="--delay: 200ms;" data-preset="Telegram-бот">
-            <div class="preview-stack">
-              <div class="preview-tile t1"><span class="tile-badge">24/7</span><span class="tile-title">Уведомления</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t3"><span class="tile-badge">Сценарии</span><span class="tile-title">Заявки и API</span><span class="tile-bar"></span></div>
-              <div class="preview-tile t2"><span class="tile-badge">Python / aiogram</span><span class="tile-title">Кнопки и меню</span><span class="tile-bar"></span></div>
-            </div>
-            <div class="work-body">
-              <div class="work-category">Боты • автоматизация и API</div>
-              <h3 class="work-name">Telegram-боты</h3>
-              <p class="work-text">Боты для приёма заявок, уведомлений, работы с API и повседневных задач с понятной логикой.</p>
-              <span class="work-go"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </article>
-        </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Детали и старт</div>
+        <p class="step-desc">Обсуждаем структуру, логику и сроки, после чего переходим к сборке проекта.</p>
       </div>
-    </section>
-
-    <section class="page-section" id="pricing">
-      <div class="container">
-        <div class="pricing-head">
-          <h2 class="big-heading pricing-title">сколько стоит</h2>
-          <p class="pricing-hint reveal" style="--delay: 80ms;">Точная цена зависит от задачи, объёма экранов и логики — напиши, и я подскажу формат и сроки.</p>
-        </div>
-
-        <div class="price-rows reveal" style="--delay: 120ms;">
-          <div class="price-line">
-            <div class="price-label">сайт-визитка</div>
-            <div class="price-about">Одностраничный сайт с ключевой информацией о проекте, примерами и переходом в связь.</div>
-            <div class="price-tag">по запросу</div>
-            <button type="button" class="price-link" data-preset="Сайт-визитка">обсудить →</button>
-          </div>
-          <div class="price-line">
-            <div class="price-label">витрина / магазин</div>
-            <div class="price-about">Каталог товаров или услуг с разделами, карточками и оформлением заказа.</div>
-            <div class="price-tag">по запросу</div>
-            <button type="button" class="price-link" data-preset="Витрина / магазин">обсудить →</button>
-          </div>
-          <div class="price-line">
-            <div class="price-label">Telegram Mini App</div>
-            <div class="price-about">Веб-приложение внутри Telegram под мобильный экран с удобными экранами.</div>
-            <div class="price-tag">по запросу</div>
-            <button type="button" class="price-link" data-preset="Telegram Mini App">обсудить →</button>
-          </div>
-          <div class="price-line">
-            <div class="price-label">Telegram-бот</div>
-            <div class="price-about">Бот с кнопками, сценариями, уведомлениями или внешним API под твою задачу.</div>
-            <div class="price-tag">по запросу</div>
-            <button type="button" class="price-link" data-preset="Telegram-бот">обсудить →</button>
-          </div>
-          <div class="price-line">
-            <div class="price-label">доработка / редизайн</div>
-            <div class="price-about">Обновим интерфейс, исправим логику, поправим адаптив или добавим новые разделы.</div>
-            <div class="price-tag">по запросу</div>
-            <button type="button" class="price-link" data-preset="Доработка / редизайн">обсудить →</button>
-          </div>
-          <div class="price-line">
-            <div class="price-label">своя идея</div>
-            <div class="price-about">Нестандартный формат, мини-игра, инструмент или связка сайта и бота — опиши задачу.</div>
-            <div class="price-tag">по задаче</div>
-            <button type="button" class="price-link" data-preset="Своя идея">написать →</button>
-          </div>
-        </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Сборка и правки</div>
+        <p class="step-desc">Собираю интерфейс и логику, показываю результат по ссылке и вносим правки.</p>
       </div>
-    </section>
-
-    <section class="page-section" id="process">
-      <div class="container">
-        <h2 class="big-heading process-title">как я работаю</h2>
-        <div class="process-cols">
-          <div class="process-step reveal" style="--delay: 0ms;">
-            <div class="step-code">01</div>
-            <h3 class="step-heading">Заявка</h3>
-            <p class="step-copy">Пишешь в Telegram, что нужно сделать, для какой цели и какие примеры нравятся.</p>
-          </div>
-          <div class="process-step reveal" style="--delay: 80ms;">
-            <div class="step-code">02</div>
-            <h3 class="step-heading">Детали и старт</h3>
-            <p class="step-copy">Обсуждаем структуру, логику и сроки, после чего переходим к сборке проекта.</p>
-          </div>
-          <div class="process-step reveal" style="--delay: 160ms;">
-            <div class="step-code">03</div>
-            <h3 class="step-heading">Сборка и правки</h3>
-            <p class="step-copy">Собираю интерфейс и логику, показываю результат по ссылке и вносим правки.</p>
-          </div>
-          <div class="process-step reveal" style="--delay: 240ms;">
-            <div class="step-code">04</div>
-            <h3 class="step-heading">Запуск</h3>
-            <p class="step-copy">Передаю готовый проект или выкладываем его в сеть — всё работает и готово к людям.</p>
-          </div>
-        </div>
-        <div class="process-tags reveal" style="--delay: 120ms;">
-          <span>коротко и по делу</span>
-          <span>понятный план работы</span>
-          <span>проверка на телефоне и ПК</span>
-          <span>файлы и ссылки в комплекте</span>
-        </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Запуск</div>
+        <p class="step-desc">Передаю готовый проект или выкладываем его в сеть — всё работает и готово к людям.</p>
       </div>
-    </section>
+    </div>
+    <div class="ticks reveal">
+      <span><b>✽</b>коротко и по делу</span>
+      <span><b>✽</b>понятный план работы</span>
+      <span><b>✽</b>проверка на телефоне и ПК</span>
+      <span><b>✽</b>файлы и ссылки в комплекте</span>
+    </div>
+  </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="cta-center">
-          <h2 class="big-heading cta-title"><span class="c">есть</span> проект?</h2>
-          <p class="cta-desc reveal" style="--delay: 80ms;">Напиши, что нужно, — отвечу с идеями и сроками.</p>
-          <div class="cta-group reveal" style="--delay: 160ms;">
-            <a href="https://t.me/alwayssowdev" target="_blank" rel="noopener noreferrer" class="pill-btn-light">Написать @alwayssowdev</a>
-            <a href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener noreferrer" class="pill-btn-light">Telegram-канал ↗</a>
-            <button type="button" class="pill-btn-dark" id="copy-tg-btn">Скопировать @alwayssowdev</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <!-- CTA -->
+  <section class="cta">
+    <h2 class="cta-title reveal">есть проект?</h2>
+    <p class="reveal">Напиши, что нужно, — отвечу с идеями и сроками.</p>
+    <div class="cta-btns reveal">
+      <a class="btn-cream" href="https://t.me/alwayssowdev" target="_blank" rel="noopener">Написать @alwayssowdev</a>
+      <a class="btn-cream" href="https://t.me/alwaysstudiioo" target="_blank" rel="noopener">Telegram-канал ↗</a>
+      <button class="btn-cream" data-copy="@alwayssowdev">Скопировать @alwayssowdev</button>
+    </div>
+  </section>
+</main>
 
-  <footer class="footer-bar">
-    <div class="container">AlwaysStudio • by alwayssow • @alwayssowdev</div>
-  </footer>
+<footer>AlwaysStudio • by alwayssow • @alwayssowdev</footer>
 
-  <!-- Modal -->
-  <div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
-    <div class="dialog-box" role="dialog" aria-modal="true">
-      <div class="dialog-top">
-        <h3>Написать в AlwaysStudio</h3>
-        <button type="button" class="dialog-close" id="dialog-close" aria-label="Закрыть">×</button>
-      </div>
-      <form id="dialog-form">
-        <div class="input-group">
-          <label for="dialog-type">Формат</label>
-          <select id="dialog-type">
-            <option value="Сайт-визитка">Сайт-визитка</option>
-            <option value="Витрина / магазин">Витрина / магазин</option>
-            <option value="Telegram Mini App">Telegram Mini App</option>
-            <option value="Telegram-бот">Telegram-бот</option>
-            <option value="Доработка / редизайн">Доработка / редизайн</option>
-            <option value="Своя идея">Своя идея</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label for="dialog-msg">Коротко опиши задачу</label>
-          <textarea id="dialog-msg" rows="3" placeholder="Что нужно сделать и к какому сроку?"></textarea>
-        </div>
-        <div class="dialog-actions">
-          <button type="submit" class="pill-btn-light">Открыть Telegram</button>
-          <button type="button" class="pill-btn-dark" id="dialog-copy">Скопировать</button>
-        </div>
-      </form>
+<!-- МОДАЛКА -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Написать в AlwaysStudio">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <h3>Написать в AlwaysStudio</h3>
+    <label for="fmt">Формат</label>
+    <select id="fmt">
+      <option>Обсудить проект</option>
+      <option>Сайт-визитка — 1000 ₽</option>
+      <option>Витрина / магазин — 1500 ₽</option>
+      <option>Telegram Mini App — 1000 ₽</option>
+      <option>Telegram-бот — 2000 ₽</option>
+      <option>Доработка / редизайн — зависит от работы</option>
+      <option>Своя идея — по задаче</option>
+    </select>
+    <label for="task">Коротко опиши задачу</label>
+    <textarea id="task" rows="4" placeholder="Что нужно сделать, для какой цели, какие примеры нравятся…"></textarea>
+    <div class="modal-actions">
+      <button class="btn-cream" id="sendTg">Открыть Telegram</button>
+      <button class="btn-ghost" id="copyMsg">Скопировать</button>
     </div>
   </div>
+</div>
 
-  <script>
-    /* Header scroll state not needed: header is always glassy like the reference */
+<div class="toast" id="toast">Скопировано</div>
 
-    /* Scroll reveal */
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) { entry.target.classList.add('shown'); io.unobserve(entry.target); }
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
-    document.querySelectorAll('.big-heading, .reveal').forEach((el) => io.observe(el));
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+const rand = (a,b) => b === undefined ? Math.random()*a : a + Math.random()*(b-a);
+const smooth = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = matchMedia('(max-width: 720px)').matches;
 
-    /* Modal */
-    const backdrop = document.getElementById('dialog-backdrop');
-    const closeBtn = document.getElementById('dialog-close');
-    const typeSelect = document.getElementById('dialog-type');
-    const msgInput = document.getElementById('dialog-msg');
-    const dialogForm = document.getElementById('dialog-form');
-    const dialogCopyBtn = document.getElementById('dialog-copy');
-    const copyTgBtn = document.getElementById('copy-tg-btn');
+/* ================= спрайты цветов ================= */
+function flowerSprite(petal, center){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.translate(32,32);
+  g.fillStyle = petal;
+  for(let i=0;i<5;i++){
+    g.save(); g.rotate(i*Math.PI*2/5);
+    g.beginPath(); g.ellipse(0,-14,7,14,0,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+  g.beginPath(); g.arc(0,0,4.5,0,Math.PI*2); g.fillStyle = center; g.fill();
+  return c;
+}
+const PALETTE = [
+  ['#f5f3ee','#d9d4c8'], ['#f0d7e6','#d8b8cc'], ['#d8d2f0','#b8b0d8'],
+  ['#cfe6da','#a8c8b8'], ['#ccdcf0','#a8bcd8'], ['#f0e4d2','#d8c8a8']
+];
+const SPRITES = PALETTE.map(p => flowerSprite(p[0],p[1]));
+const pickSprite = () => Math.random() < .62 ? 0 : 1 + Math.floor(rand(PALETTE.length-1));
+const LEAF = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.beginPath(); g.ellipse(32,32,17,7,0,0,Math.PI*2); g.fillStyle = '#2c4636'; g.fill();
+  return c;
+})();
 
-    document.querySelectorAll('[data-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-preset');
-        if (Array.from(typeSelect.options).some((o) => o.value === val)) typeSelect.value = val;
-        backdrop.classList.add('open');
-        backdrop.setAttribute('aria-hidden', 'false');
-        msgInput.focus();
-      });
-    });
-    function closeDialog() { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }
-    closeBtn.addEventListener('click', closeDialog);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDialog(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDialog(); });
+/* ================= поле цветов в hero ================= */
+const hero = $('.hero'), fc = $('#field'), fx = fc.getContext('2d');
+let W = 0, H = 0, DPR = 1, skyGrad = null;
+const hill = x => .47 - .14*Math.exp(-((x+.62)**2)/.16) - .17*Math.exp(-((x-.68)**2)/.20);
 
-    function composeText() {
-      const details = msgInput.value.trim();
-      return `Привет, AlwaysStudio! Интересует: ${typeSelect.value}.${details ? ' Задача: ' + details : ''}`;
+const FLOWERS = [], LEAVES = [], STARS = [];
+const NF = MOBILE ? 850 : 1900;
+for(let i=0;i<NF;i++){
+  FLOWERS.push({
+    t: Math.pow(Math.random(),1.65), x: rand(-1.25,1.25), s: pickSprite(),
+    rot: rand(Math.PI*2), sway: rand(.4,1.2), ph: rand(6.28),
+    lift: rand(140,620), spin: rand(-2.4,2.4), drift: rand(-60,60)
+  });
+}
+FLOWERS.sort((a,b) => a.t - b.t);
+for(let i=0;i<NF*.22;i++){
+  LEAVES.push({ t: Math.pow(Math.random(),1.4), x: rand(-1.25,1.25), rot: rand(Math.PI*2), ph: rand(6.28), lift: rand(100,420) });
+}
+for(let i=0;i<150;i++){
+  STARS.push({ x: Math.random(), y: rand(.42), r: rand(.4,1.3), ph: rand(6.28), sp: rand(.3,1.4) });
+}
+
+function sizeField(){
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = hero.clientWidth; H = hero.clientHeight;
+  fc.width = W*DPR; fc.height = H*DPR;
+  skyGrad = fx.createLinearGradient(0,0,0,H);
+  skyGrad.addColorStop(0,'#07070f');
+  skyGrad.addColorStop(.40,'#0d0b1a');
+  skyGrad.addColorStop(.52,'#151226');
+  skyGrad.addColorStop(.62,'#0a0912');
+  skyGrad.addColorStop(1,'#060609');
+}
+
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', e => {
+  tmx = (e.clientX/innerWidth - .5)*2;
+  tmy = (e.clientY/innerHeight - .5)*2;
+});
+
+function drawField(time){
+  const p = clamp(scrollY/(H*.8), 0, 1.4);
+  const pe = p*p;
+  const fade = 1 - smooth(.45, 1.0, p);
+  fx.setTransform(DPR,0,0,DPR,0,0);
+  fx.globalAlpha = 1;
+  fx.fillStyle = skyGrad; fx.fillRect(0,0,W,H);
+
+  // звёзды
+  fx.fillStyle = '#e8e6f2';
+  for(const s of STARS){
+    fx.globalAlpha = (.25 + .45*(.5 + .5*Math.sin(time*s.sp + s.ph))) * (1 - smooth(.3,.9,p));
+    fx.beginPath(); fx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2); fx.fill();
+  }
+  if(fade <= 0){ fx.globalAlpha = 1; return; }
+
+  const swayAmp = RM ? 0 : 1;
+  const sizeK = (H/720) * (MOBILE ? .85 : 1);
+
+  // листья
+  for(const l of LEAVES){
+    const gy = lerp(hill(l.x)*H, H*1.06, Math.pow(l.t,1.75));
+    const px = W/2 + l.x*W*.62 + mx*(5+34*l.t);
+    const py = gy + my*(3+16*l.t) - l.lift*pe*(.35+.65*l.t);
+    const size = lerp(4,20,Math.pow(l.t,1.8))*sizeK;
+    const a = lerp(.2,.55,l.t)*fade;
+    const r = l.rot + Math.sin(time*.6+l.ph)*.06*swayAmp;
+    const cos = Math.cos(r), sin = Math.sin(r);
+    fx.setTransform(DPR*cos,DPR*sin,-DPR*sin,DPR*cos,DPR*px,DPR*py);
+    fx.globalAlpha = a;
+    fx.drawImage(LEAF,-size/2,-size/4,size,size/2);
+  }
+
+  // цветы
+  for(const f of FLOWERS){
+    const gy = lerp(hill(f.x)*H, H*1.06, Math.pow(f.t,1.75));
+    const px = W/2 + f.x*W*.62 + mx*(6+46*f.t) + f.drift*pe;
+    const py = gy + my*(3+20*f.t) - f.lift*pe*(.35+.65*f.t);
+    const size = lerp(2.4,34,Math.pow(f.t,2.1))*sizeK;
+    const a = lerp(.4,1,f.t)*fade;
+    const r = f.rot + Math.sin(time*f.sway+f.ph)*.1*swayAmp + f.spin*pe;
+    const cos = Math.cos(r), sin = Math.sin(r);
+    fx.setTransform(DPR*cos,DPR*sin,-DPR*sin,DPR*cos,DPR*px,DPR*py);
+    fx.globalAlpha = a;
+    fx.drawImage(SPRITES[f.s],-size/2,-size/2,size,size);
+  }
+  fx.setTransform(DPR,0,0,DPR,0,0);
+  fx.globalAlpha = 1;
+}
+
+let raf = null;
+function loop(ts){
+  raf = null;
+  mx = lerp(mx,tmx,.06); my = lerp(my,tmy,.06);
+  drawField(ts/1000);
+  const p = scrollY/(H*.8);
+  if(!document.hidden && p < 1.05 && !RM) raf = requestAnimationFrame(loop);
+}
+function kick(){ if(raf == null) raf = requestAnimationFrame(loop); }
+
+/* ================= фоновый паттерн ================= */
+const pc = $('#bgPattern'), pg = pc.getContext('2d');
+let tile = null, tileW = 0; const tileH = 1500;
+function buildTile(){
+  tileW = Math.max(1024, innerWidth);
+  tile = document.createElement('canvas'); tile.width = tileW; tile.height = tileH;
+  const g = tile.getContext('2d');
+  const white = SPRITES[0];
+  // редкие крупные цветы
+  for(let i=0;i<80;i++){
+    const x = rand(tileW), y = rand(tileH), s = rand(16,40), r = rand(6.28);
+    g.save(); g.translate(x,y); g.rotate(r); g.globalAlpha = rand(.028,.06);
+    g.drawImage(white,-s/2,-s/2,s,s); g.restore();
+  }
+  // «холмы» из мелких цветов
+  const band = yBase => {
+    for(let i=0;i<520;i++){
+      const u = Math.random(), x = u*tileW;
+      const hump = 70*Math.exp(-((u-.28)**2)/.018) + 90*Math.exp(-((u-.75)**2)/.03);
+      const d = Math.pow(Math.random(),1.6);
+      const y = yBase - hump + d*150;
+      const s = lerp(1.5,5,d), r = rand(6.28);
+      g.save(); g.translate(x,y); g.rotate(r); g.globalAlpha = lerp(.04,.13,d);
+      g.drawImage(white,-s/2,-s/2,s,s); g.restore();
     }
-    dialogForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      window.open(`https://t.me/alwayssowdev?text=${encodeURIComponent(composeText())}`, '_blank', 'noopener,noreferrer');
-      closeDialog();
-    });
-    dialogCopyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(composeText()); dialogCopyBtn.textContent = 'Скопировано'; setTimeout(() => { dialogCopyBtn.textContent = 'Скопировать'; }, 1500); } catch (_) {}
-    });
-    copyTgBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('@alwayssowdev'); copyTgBtn.textContent = 'Скопировано!'; setTimeout(() => { copyTgBtn.textContent = 'Скопировать @alwayssowdev'; }, 1500); } catch (_) {}
-    });
+  };
+  band(430); band(1180);
+}
+function paintPattern(){
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  pc.width = innerWidth*d; pc.height = innerHeight*d;
+  pg.setTransform(d,0,0,d,0,0);
+  pg.clearRect(0,0,innerWidth,innerHeight);
+  const off = (scrollY*.06) % tileH;
+  for(let y = -off; y < innerHeight; y += tileH){
+    pg.drawImage(tile,0,0,tileW,tileH,0,y,tileW,tileH);
+  }
+}
+let patPending = false;
+function reqPat(){
+  if(patPending) return;
+  patPending = true;
+  requestAnimationFrame(() => { patPending = false; paintPattern(); });
+}
 
-    /* =====================  FLOWER VALLEY  ===================== */
-    const canvas = document.getElementById('meadow-canvas');
-    const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, lastWidth = 0, isMobile = false;
-    let blossomSprites = [], leafSprites = [], flowers = [], stars = [];
-    const pointer = { x: -9999, y: -9999, active: false };
+/* ================= скролл / шапка / resize ================= */
+const header = $('#header');
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  kick(); reqPat();
+}, { passive:true });
 
-    function buildSprites() {
-      const palettes = [
-        { outer: '#ffffff', inner: '#f4f5f7', core: '#d9dde3' },
-        { outer: '#ffffff', inner: '#eceef1', core: '#c9ced6' },
-        { outer: '#fdfdfd', inner: '#f0f1f4', core: '#d2d6dd' },
-        { outer: '#f9fafb', inner: '#e7e9ee', core: '#bfc5cf' }
-      ];
-      blossomSprites = palettes.map((pal) => {
-        const size = 96, c = document.createElement('canvas');
-        c.width = size; c.height = size;
-        const g = c.getContext('2d');
-        g.translate(size / 2, size / 2);
-        for (let i = 0; i < 5; i++) {
-          g.save();
-          g.rotate((Math.PI * 2 * i) / 5);
-          const grad = g.createRadialGradient(0, 8, 2, 0, 18, 24);
-          grad.addColorStop(0, pal.core);
-          grad.addColorStop(0.5, pal.inner);
-          grad.addColorStop(1, pal.outer);
-          g.fillStyle = grad;
-          g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 4; g.shadowOffsetY = 1.5;
-          g.beginPath();
-          g.moveTo(0, 2);
-          g.bezierCurveTo(-11, 7, -12, 27, 0, 30);
-          g.bezierCurveTo(12, 27, 11, 7, 0, 2);
-          g.fill();
-          g.restore();
-        }
-        g.fillStyle = pal.core;
-        g.beginPath(); g.arc(0, 0, 3.6, 0, Math.PI * 2); g.fill();
-        return c;
-      });
-      leafSprites = ['#10261b', '#173324'].map((fill) => {
-        const size = 72, c = document.createElement('canvas');
-        c.width = size; c.height = size;
-        const g = c.getContext('2d');
-        g.translate(size / 2, size / 2);
-        g.fillStyle = fill;
-        for (let i = 0; i < 3; i++) {
-          g.save(); g.rotate(-0.6 + i * 0.65);
-          g.beginPath(); g.ellipse(14, 0, 15, 5.5, 0, 0, Math.PI * 2); g.fill();
-          g.restore();
-        }
-        return c;
-      });
-    }
+let rsT = null;
+addEventListener('resize', () => {
+  sizeField(); kick();
+  clearTimeout(rsT);
+  rsT = setTimeout(() => { buildTile(); paintPattern(); }, 200);
+});
+document.addEventListener('visibilitychange', kick);
 
-    /* Valley: left ~50%, shallow dip in the middle, rising to ~25% on the right */
-    function getHillHorizonY(nx, baseH) {
-      const dip = Math.exp(-Math.pow((nx - 0.4) * 2.4, 2)) * (baseH * 0.05);
-      const rightRise = Math.pow(Math.max(0, (nx - 0.38) / 0.62), 1.5) * (baseH * 0.27);
-      return baseH * 0.5 + dip - rightRise;
-    }
+sizeField(); buildTile(); paintPattern(); kick();
 
-    function initMeadow(force) {
-      const newW = window.innerWidth;
-      if (!force && newW === lastWidth) return;
-      lastWidth = newW;
-      w = newW;
-      h = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      isMobile = w < 680;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      if (!blossomSprites.length) buildSprites();
+/* ================= появление секций ================= */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold:.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-      stars = Array.from({ length: isMobile ? 70 : 170 }, () => {
-        const x = Math.random() * w;
-        const maxY = getHillHorizonY(x / Math.max(1, w), h) - 8;
-        return { x, y: Math.max(4, Math.random() * Math.max(20, maxY)), r: Math.random() * 1.0 + 0.3, a: Math.random() * 0.45 + 0.12 };
-      });
+/* ================= копирование / тост ================= */
+const toastEl = $('#toast'); let toastT = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+document.querySelectorAll('[data-copy]').forEach(b => {
+  b.addEventListener('click', async () => {
+    await copyText(b.dataset.copy); toast('Ник скопирован ✓');
+  });
+});
 
-      flowers = [];
+/* ================= модалка ================= */
+const backdrop = $('#modalBackdrop'), fmt = $('#fmt'), task = $('#task');
+function openModal(format){
+  if(format){
+    for(const o of fmt.options){ if(o.value === format){ fmt.value = format; break; } }
+  }
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-open-modal]').forEach(b => {
+  b.addEventListener('click', () => openModal(b.dataset.format));
+});
+$('#modalClose').addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if(e.target === backdrop) closeModal(); });
+addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
-      /* Far carpet: thousands of tiny star-blossoms */
-      const distantCount = isMobile ? 520 : 1400;
-      for (let i = 0; i < distantCount; i++) {
-        const nx = Math.random();
-        const horizon = getHillHorizonY(nx, h);
-        const depth = Math.pow(Math.random(), 1.7) * 0.34;
-        flowers.push({
-          homeX: nx * w, homeY: horizon + depth * (h * 0.78), ox: 0, oy: 0, depth, isDot: true,
-          size: (4 + depth * 32) * (isMobile ? 0.8 : 1),
-          spriteIdx: i % 4,
-          alpha: 0.4 + depth * 1.6,
-          phase: nx * w * 0.006 + Math.random() * 2
-        });
-      }
-
-      /* Near flowers, in clusters */
-      const clusterCount = isMobile ? 46 : 105;
-      for (let c = 0; c < clusterCount; c++) {
-        const t = Math.pow((c + Math.random() * 0.4) / clusterCount, 1.3);
-        const depth = 0.22 + t * 0.78;
-        const nx = Math.random();
-        const cx = nx * w;
-        const cy = getHillHorizonY(nx, h) + depth * (h * 0.74);
-        const groupSize = t > 0.3 && Math.random() > 0.4 ? (Math.random() > 0.5 ? 3 : 2) : 1;
-        for (let m = 0; m < groupSize; m++) {
-          const spread = (12 + t * 26) * (isMobile ? 0.72 : 1);
-          const ox = m === 0 ? 0 : (Math.random() - 0.5) * spread * 2;
-          const oy = m === 0 ? 0 : (Math.random() - 0.5) * spread * 1.3;
-          const scale = isMobile ? 0.24 + Math.pow(t, 1.1) * 0.5 : 0.25 + Math.pow(t, 1.1) * 0.78;
-          flowers.push({
-            homeX: cx + ox, homeY: cy + oy, ox: 0, oy: 0, depth, isDot: false, scale,
-            squashY: 0.72 + Math.random() * 0.24, rot: Math.random() * Math.PI * 2,
-            spriteIdx: (c + m + (Math.random() * 3 | 0)) % 4,
-            hasLeaf: t > 0.25 && m === 0, leafIdx: c % leafSprites.length, leafRot: Math.random() * Math.PI * 2,
-            alpha: 0.7 + t * 0.3, phase: (cx + ox) * 0.005 + Math.random() * 1.5
-          });
-        }
-      }
-      flowers.sort((a, b) => a.depth - b.depth);
-    }
-
-    window.addEventListener('resize', () => initMeadow(false));
-    window.addEventListener('orientationchange', () => setTimeout(() => initMeadow(true), 160));
-    /* pointer: mouse on desktop, finger on phones */
-    function setPointer(x, y) { pointer.x = x; pointer.y = y; pointer.active = true; }
-    window.addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('mouseleave', () => { pointer.active = false; });
-    window.addEventListener('touchstart', (e) => { const t = e.touches[0]; setPointer(t.clientX, t.clientY); }, { passive: true });
-    window.addEventListener('touchmove', (e) => { const t = e.touches[0]; setPointer(t.clientX, t.clientY); }, { passive: true });
-    window.addEventListener('touchend', () => { setTimeout(() => { pointer.active = false; }, 350); }, { passive: true });
-
-    const startedAt = performance.now();
-    let time = 0;
-
-    function drawFlower(f, fx, fy, alpha) {
-      ctx.globalAlpha = alpha;
-      if (f.isDot) {
-        const s = f.size;
-        ctx.drawImage(blossomSprites[f.spriteIdx], fx - s / 2, fy - s / 2, s, s);
-        return;
-      }
-      ctx.save();
-      if (f.hasLeaf) {
-        const leaf = leafSprites[f.leafIdx];
-        const ls = leaf.width * f.scale * 1.15;
-        ctx.save();
-        ctx.translate(fx, fy + 4 * f.scale);
-        ctx.rotate(f.leafRot);
-        ctx.drawImage(leaf, -ls / 2, -ls / 2, ls, ls);
-        ctx.restore();
-      }
-      const sprite = blossomSprites[f.spriteIdx];
-      const ds = sprite.width * f.scale;
-      ctx.translate(fx, fy);
-      ctx.rotate(f.rot + f.ox * 0.012);
-      ctx.scale(1, f.squashY);
-      ctx.drawImage(sprite, -ds / 2, -ds / 2, ds, ds);
-      ctx.restore();
-    }
-
-    function render(now) {
-      time += 0.012;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const scrollY = window.scrollY;
-      /* intro: meadow fades in from the dark and floats up (like at the start of the video) */
-      const p = Math.min(1, ((now || performance.now()) - startedAt) / 1900);
-      const intro = 1 - Math.pow(1 - p, 3);
-
-      const heroAlpha = Math.max(0, 1 - scrollY / (h * 0.75));
-      const faintAlpha = 0.085;
-      const sc = scrollY;
-
-      /* stars */
-      ctx.save();
-      for (const s of stars) {
-        const sy = s.y - sc * 0.5;
-        if (sy < -10 || sy > h) continue;
-        ctx.globalAlpha = heroAlpha * intro * s.a;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(s.x, sy, s.r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-
-      /* faint dark flower texture that stays behind the rest of the page */
-      if (scrollY > 8) {
-        const k = Math.min(1, scrollY / (h * 0.6));
-        const loop = h + 140;
-        for (const f of flowers) {
-          if (f.depth < 0.06) continue;
-          const fy = ((f.homeY - scrollY * (0.12 + f.depth * 0.18)) % loop + loop) % loop - 70;
-          drawFlower(f, f.homeX, fy, faintAlpha * k * Math.min(1, f.alpha));
-        }
-      }
-
-      if (heroAlpha > 0.01) {
-        /* hill */
-        ctx.save();
-        ctx.globalAlpha = heroAlpha * intro;
-        ctx.beginPath();
-        ctx.moveTo(0, h);
-        for (let x = 0; x <= w + 24; x += 24) ctx.lineTo(x, getHillHorizonY(x / Math.max(1, w), h) - sc * 0.7);
-        ctx.lineTo(w, h);
-        ctx.closePath();
-        const hg = ctx.createLinearGradient(0, h * 0.25 - sc * 0.7, 0, h);
-        hg.addColorStop(0, '#0a100c'); hg.addColorStop(0.5, '#06090a'); hg.addColorStop(1, '#040506');
-        ctx.fillStyle = hg; ctx.fill();
-        ctx.restore();
-
-        for (const f of flowers) {
-          /* strong parallax: near flowers rush up faster than far ones */
-          const introLift = (1 - intro) * (28 + f.depth * 90);
-          const sy = f.homeY + introLift - sc * (0.62 + f.depth * 0.75);
-          if (sy < -80 || sy > h + 80) continue;
-
-          let tx = Math.sin(time + f.phase) * (0.8 + f.depth * 3.8);
-          let ty = Math.cos(time * 0.8 + f.phase) * (0.3 + f.depth * 1.4);
-
-          if (pointer.active) {
-            const dx = (f.homeX + f.ox) - pointer.x;
-            const dy = (sy + f.oy) - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            const radius = (f.isDot ? 80 + f.depth * 130 : 125 + f.depth * 55) * (isMobile ? 0.8 : 1);
-            if (dist < radius && dist > 0.5) {
-              const push = Math.pow(1 - dist / radius, 0.8) * (2 + f.depth * 2.2);
-              tx += (dx / dist) * push * 14;
-              ty += (dy / dist) * push * 10;
-            }
-          }
-          f.ox += (tx - f.ox) * 0.09;
-          f.oy += (ty - f.oy) * 0.09;
-
-          drawFlower(f, f.homeX + f.ox, sy + f.oy, Math.min(1, heroAlpha * intro * f.alpha));
-        }
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(render);
-    }
-
-    initMeadow(true);
-    requestAnimationFrame(render);
-  </script>
+function compose(){
+  const t = task.value.trim();
+  return 'Привет! Пишу с сайта AlwaysStudio.\nФормат: ' + fmt.value + (t ? '\nЗадача: ' + t : '');
+}
+$('#sendTg').addEventListener('click', async () => {
+  await copyText(compose());
+  window.open('https://t.me/alwayssowdev','_blank');
+  toast('Текст скопирован — вставь в чат');
+  closeModal();
+});
+$('#copyMsg').addEventListener('click', async () => {
+  await copyText(compose()); toast('Скопировано ✓');
+});
+})();
+</script>
 </body>
 </html>
